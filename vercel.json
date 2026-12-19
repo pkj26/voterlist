@@ -1,0 +1,11 @@
+{
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/2026-updated-voter-list",
+      "destination": "/2027-updated-voter-list",
+      "permanent": true
+    }
+  ]
+}

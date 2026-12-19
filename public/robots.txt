@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /api/
 
-Sitemap: https://voterlistexcel.in/sitemap.xml
+Sitemap: https://www.voterlistexcel.in/sitemap.xml
