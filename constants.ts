@@ -4,9 +4,9 @@ export const APP_NAME = "VoterListExcel.in";
 export const CONTACT_WHATSAPP = "918949656466"; 
 
 const getProfessionalPrice = (no: number) => {
-  // Base price 15000 + variance (0-1000) = Range 15000 to 16000
-  const base = 15000;
-  const variance = (no * 37) % 1001; 
+  // Base price 8000 + variance (0-2000) = Range 8000 to 10000
+  const base = 8000;
+  const variance = (no * 37) % 2001; 
   return base + variance;
 };
 
