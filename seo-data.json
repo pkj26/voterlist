@@ -5,17 +5,17 @@
   "routes": {
     "home": {
       "path": "/",
-      "title": "VoterListExcel.in | Booth Wise Voter List Data Download 2026",
-      "description": "Download 2026-27 Voter List in Excel. Booth-wise data for Punjab, WB, UP. Perfect for Panna Pramukh & political campaign management. Instant WhatsApp Delivery.",
+      "title": "VoterListExcel.in | Booth Wise Voter List Data Download 2027",
+      "description": "Download 2027 Voter List in Excel. Booth-wise data for Punjab, WB, UP. Perfect for Panna Pramukh & political campaign management. Instant WhatsApp Delivery.",
       "keywords": "voter list excel download, how to convert voter list to excel, pdf to excel voter list, electoral roll data entry, scanned pdf to excel converter, hindi voter list excel, election data cleaning, panna pramukh excel sheet, voter data extraction",
       "changefreq": "daily",
       "priority": "1.0"
     },
     "updatedList2026": {
-      "path": "/2026-updated-voter-list",
-      "title": "2026 Updated Voter List Download | All India State-wise Excel Data",
-      "description": "Download the 2026 updated voter list in Excel format for all states and assembly constituencies of India. Booth-wise, accurate data for election campaigns.",
-      "keywords": "2026 updated voter list, India voter list excel, all state voter list, assembly constituency data, election data 2026, booth wise voter list download",
+      "path": "/2027-updated-voter-list",
+      "title": "2027 Updated Voter List Download | All India State-wise Excel Data",
+      "description": "Download the 2027 updated voter list in Excel format for all states and assembly constituencies of India. Booth-wise, accurate data for election campaigns.",
+      "keywords": "2027 updated voter list, India voter list excel, all state voter list, assembly constituency data, election data 2027, booth wise voter list download",
       "changefreq": "weekly",
       "priority": "0.9"
     },
@@ -29,7 +29,7 @@
     },
     "dataConversion": {
       "path": "/pdf-to-excel-voter-list",
-      "title": "How to Convert Voter List to Excel | PDF to Excel Service 2026",
+      "title": "How to Convert Voter List to Excel | PDF to Excel Service 2027",
       "description": "Complete guide on how to convert voter list PDF to Excel. Professional data entry and OCR services for scanned electoral rolls. 100% accuracy guaranteed.",
       "keywords": "how to convert voter list to excel, pdf to excel voter list conversion, scanned voter list ocr, electoral roll data entry service, bulk pdf to csv election, voter list software india",
       "changefreq": "weekly",

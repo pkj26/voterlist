@@ -69,8 +69,8 @@ export function getPageSEO(view: ViewState, state: StateData | null): PageSEO {
   const canonicalUrl = `${baseUrl}${path}`;
 
   if (view === 'STATE_VIEW' && state) {
-    const title = `${state.name} Voter List Excel Download 2026 | Verified Booth Data`;
-    const description = `Download official ${state.name} 2026 Voter List in Excel. Accurate booth & ward wise data for ${state.name} elections. Format: CSV/Excel.`;
+    const title = `${state.name} Voter List Excel Download 2027 | Verified Booth Data`;
+    const description = `Download official ${state.name} 2027 Voter List in Excel. Accurate booth & ward wise data for ${state.name} elections. Format: CSV/Excel.`;
     const keywords = `${state.name} voter list excel, how to convert ${state.name} voter list to excel, booth wise data ${state.name}, election roll download`;
 
     return {
@@ -85,7 +85,7 @@ export function getPageSEO(view: ViewState, state: StateData | null): PageSEO {
         '@graph': [
           {
             '@type': 'Service',
-            name: `${state.name} Voter List Excel Data 2026`,
+            name: `${state.name} Voter List Excel Data 2027`,
             description,
             url: canonicalUrl,
             provider: { '@type': 'Organization', name: seoData.siteName, url: baseUrl },
@@ -105,7 +105,7 @@ export function getPageSEO(view: ViewState, state: StateData | null): PageSEO {
               {
                 '@type': 'ListItem',
                 position: 2,
-                name: '2026 Updated Voter List',
+                name: '2027 Updated Voter List',
                 item: `${baseUrl}${seoData.routes.updatedList2026.path}`,
               },
               { '@type': 'ListItem', position: 3, name: `${state.name} Voter List Excel`, item: canonicalUrl },
@@ -210,7 +210,7 @@ export function getPageSEO(view: ViewState, state: StateData | null): PageSEO {
         '@graph': [
           {
             '@type': 'CollectionPage',
-            name: '2026 Updated Voter List - All Indian States',
+            name: '2027 Updated Voter List - All Indian States',
             description: route.description,
             url: canonicalUrl,
           },
@@ -218,7 +218,7 @@ export function getPageSEO(view: ViewState, state: StateData | null): PageSEO {
             '@type': 'BreadcrumbList',
             itemListElement: [
               { '@type': 'ListItem', position: 1, name: 'Home', item: `${baseUrl}/` },
-              { '@type': 'ListItem', position: 2, name: '2026 Updated Voter List', item: canonicalUrl },
+              { '@type': 'ListItem', position: 2, name: '2027 Updated Voter List', item: canonicalUrl },
             ],
           },
         ],

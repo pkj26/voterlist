@@ -145,12 +145,12 @@ function resolveRouteSeo(pathname: string): ResolvedRouteSeo {
       jsonLd: {
         '@context': 'https://schema.org',
         '@graph': [
-          { '@type': 'CollectionPage', name: '2026 Updated Voter List - All Indian States', description: r.description, url: canonicalUrl },
+          { '@type': 'CollectionPage', name: '2027 Updated Voter List - All Indian States', description: r.description, url: canonicalUrl },
           {
             '@type': 'BreadcrumbList',
             itemListElement: [
               { '@type': 'ListItem', position: 1, name: 'Home', item: `${baseUrl}/` },
-              { '@type': 'ListItem', position: 2, name: '2026 Updated Voter List', item: canonicalUrl },
+              { '@type': 'ListItem', position: 2, name: '2027 Updated Voter List', item: canonicalUrl },
             ],
           },
         ],
@@ -273,8 +273,8 @@ function resolveRouteSeo(pathname: string): ResolvedRouteSeo {
   const state = stateSeoBySlug.get(slug);
   if (state) {
     const canonicalUrl = `${baseUrl}/${state.slug}`;
-    const title = `${state.name} Voter List Excel Download 2026 | Verified Booth Data`;
-    const description = `Download official ${state.name} 2026 Voter List in Excel. Accurate booth & ward wise data for ${state.name} elections. Format: CSV/Excel.`;
+    const title = `${state.name} Voter List Excel Download 2027 | Verified Booth Data`;
+    const description = `Download official ${state.name} 2027 Voter List in Excel. Accurate booth & ward wise data for ${state.name} elections. Format: CSV/Excel.`;
     const keywords = `${state.name} voter list excel, how to convert ${state.name} voter list to excel, booth wise data ${state.name}, election roll download`;
     return {
       status: 200,
@@ -289,7 +289,7 @@ function resolveRouteSeo(pathname: string): ResolvedRouteSeo {
         '@graph': [
           {
             '@type': 'Service',
-            name: `${state.name} Voter List Excel Data 2026`,
+            name: `${state.name} Voter List Excel Data 2027`,
             description,
             url: canonicalUrl,
             provider: { '@type': 'Organization', name: seoConfig.siteName, url: baseUrl },
@@ -306,7 +306,7 @@ function resolveRouteSeo(pathname: string): ResolvedRouteSeo {
             '@type': 'BreadcrumbList',
             itemListElement: [
               { '@type': 'ListItem', position: 1, name: 'Home', item: `${baseUrl}/` },
-              { '@type': 'ListItem', position: 2, name: '2026 Updated Voter List', item: `${baseUrl}${seoConfig.routes.updatedList2026.path}` },
+              { '@type': 'ListItem', position: 2, name: '2027 Updated Voter List', item: `${baseUrl}${seoConfig.routes.updatedList2026.path}` },
               { '@type': 'ListItem', position: 3, name: `${state.name} Voter List Excel`, item: canonicalUrl },
             ],
           },
@@ -482,7 +482,7 @@ async function startServer() {
     }
 
     try {
-      const prompt = `Provide a very brief (max 20 words), professional, and analytical "AI Intelligence insight" about the voter demographics and electoral importance of ${locationName} (${type}) in India for 2026. Start with "AI INTELLIGENCE:"`;
+      const prompt = `Provide a very brief (max 20 words), professional, and analytical "AI Intelligence insight" about the voter demographics and electoral importance of ${locationName} (${type}) in India for 2027. Start with "AI INTELLIGENCE:"`;
       const interaction = await createInteractionWithRetry(ai, prompt);
       const text = interaction.output_text?.trim();
 
@@ -567,6 +567,10 @@ The questions should be unbiased and suitable for a door-to-door survey app. Ret
       const message = getCleanErrorMessage(error, 'Failed to generate campaign content.');
       res.status(status).json({ error: message });
     }
+  });
+
+  app.get('/2026-updated-voter-list', (_req: Request, res: Response) => {
+    res.redirect(301, seoConfig.routes.updatedList2026.path);
   });
 
   app.get('/sitemap.xml', (_req: Request, res: Response) => {

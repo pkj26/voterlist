@@ -328,7 +328,7 @@ const StateView = ({ state, onBack, onBuy }: { state: StateData, onBack: () => v
             <div>
                <div className="inline-flex items-center gap-2 px-3 py-1 bg-blue-50 border border-blue-100 rounded-full mb-4">
                   <Badge variant="blue">Verified Data</Badge>
-                  <span className="text-[10px] font-bold text-blue-700 uppercase tracking-widest">Last Updated: 2026</span>
+                  <span className="text-[10px] font-bold text-blue-700 uppercase tracking-widest">Last Updated: 2027</span>
                </div>
                <h1 className="text-4xl md:text-6xl font-black uppercase tracking-tight text-slate-900 mb-2">{state.name}</h1>
                <p className="text-slate-500 font-medium">Select your Assembly Constituency to download booth-wise list.</p>
@@ -408,8 +408,8 @@ const UpdatedList2026View = ({ onBack, onStateClick }: { onBack: () => void, onS
       </button>
 
       <div className="text-center mb-10">
-        <Badge variant="orange" className="mb-4">All India Data 2026</Badge>
-        <h1 className="text-4xl md:text-6xl font-black uppercase tracking-tight text-slate-900 mb-2">2026 Updated Voter List</h1>
+        <Badge variant="orange" className="mb-4">All India Data 2027</Badge>
+        <h1 className="text-4xl md:text-6xl font-black uppercase tracking-tight text-slate-900 mb-2">2027 Updated Voter List</h1>
         <p className="text-slate-500 font-medium max-w-2xl mx-auto">Select a State or Union Territory to view all Assembly Constituencies and download the voter list in Excel format.</p>
       </div>
 
@@ -545,7 +545,7 @@ const App = () => {
                </a>
                <a href={getRoutePath('UPDATED_LIST_2026')} onClick={makeNavHandler('UPDATED_LIST_2026')} className="block bg-blue-50 hover:bg-blue-100 p-6 rounded-2xl border border-blue-100 cursor-pointer transition-all group">
                   <Layers className="w-8 h-8 text-blue-600 mb-3 group-hover:scale-110" />
-                  <h3 className="font-black text-slate-900 uppercase text-sm">2026 Updated List</h3>
+                  <h3 className="font-black text-slate-900 uppercase text-sm">2027 Updated List</h3>
                   <p className="text-[10px] text-slate-500 font-bold mt-1">All India Data</p>
                </a>
                <div onClick={() => window.open(`https://wa.me/${CONTACT_WHATSAPP}`, '_blank')} className="bg-orange-50 hover:bg-orange-100 p-6 rounded-2xl border border-orange-100 cursor-pointer transition-all group">
@@ -592,7 +592,7 @@ const App = () => {
           <a href="/" onClick={makeNavHandler('HOME')}><PremiumLogo /></a>
           <div className="hidden md:flex items-center gap-8">
              <a href="/" onClick={makeNavHandler('HOME')} className={`text-xs font-bold uppercase tracking-widest ${view === 'HOME' ? 'text-orange-500' : 'text-slate-600'}`}>Home</a>
-             <a href={getRoutePath('UPDATED_LIST_2026')} onClick={makeNavHandler('UPDATED_LIST_2026')} className={`text-xs font-bold uppercase tracking-widest ${view === 'UPDATED_LIST_2026' ? 'text-orange-500' : 'text-slate-600'}`}>2026 List</a>
+             <a href={getRoutePath('UPDATED_LIST_2026')} onClick={makeNavHandler('UPDATED_LIST_2026')} className={`text-xs font-bold uppercase tracking-widest ${view === 'UPDATED_LIST_2026' ? 'text-orange-500' : 'text-slate-600'}`}>2027 List</a>
              <a href={getRoutePath('FORM20')} onClick={makeNavHandler('FORM20')} className={`text-xs font-bold uppercase tracking-widest ${view === 'FORM20' ? 'text-orange-500' : 'text-slate-600'}`}>Form 20</a>
              <a href={getRoutePath('DATA_CONVERSION')} onClick={makeNavHandler('DATA_CONVERSION')} className={`text-xs font-bold uppercase tracking-widest ${view === 'DATA_CONVERSION' ? 'text-orange-500' : 'text-slate-600'}`}>Convert PDF</a>
              <a href={getRoutePath('CONTACT')} onClick={makeNavHandler('CONTACT')} className="bg-slate-900 hover:bg-slate-800 text-white px-4 py-2 rounded-lg text-[10px] font-black uppercase tracking-widest transition-colors">Support</a>
@@ -606,7 +606,7 @@ const App = () => {
          <div className="max-w-7xl mx-auto grid md:grid-cols-4 gap-8 mb-8">
             <div className="md:col-span-2">
                <a href="/" onClick={makeNavHandler('HOME')} className="inline-block"><PremiumLogo /></a>
-               <p className="text-xs text-slate-500 mt-4 leading-relaxed max-w-sm">VoterListExcel.in provides premium electoral data solutions for 2026. Specializing in "How to convert voter list to excel" and booth-wise analysis.</p>
+               <p className="text-xs text-slate-500 mt-4 leading-relaxed max-w-sm">VoterListExcel.in provides premium electoral data solutions for 2027. Specializing in "How to convert voter list to excel" and booth-wise analysis.</p>
             </div>
             <div>
                <h4 className="font-bold text-slate-900 uppercase text-xs tracking-widest mb-4">Services</h4>

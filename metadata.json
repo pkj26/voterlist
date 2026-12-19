@@ -1,6 +1,6 @@
 {
   "name": "VoterListExcel.in SIR2026",
-  "description": "Download 2026 voter list in excel format for all assembly constituencies. High-precision data for political campaign management.",
+  "description": "Download 2027 voter list in excel format for all assembly constituencies. High-precision data for political campaign management.",
   "requestFramePermissions": [],
   "majorCapabilities": [
     "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"

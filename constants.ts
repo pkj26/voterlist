@@ -218,7 +218,7 @@ export const generateConstituencies = (stateCode: string, totalSeats: number): A
       name: d.name,
       lokSabhaName: `${label} Data Hub`,
       price: getProfessionalPrice(d.no),
-      dataYear: "2026-27",
+      dataYear: "2027",
       partsCount: 200 + (d.no % 50)
     }));
   };
@@ -275,7 +275,7 @@ export const generateConstituencies = (stateCode: string, totalSeats: number): A
         name: `${stateCode} Constituency ${i}`,
         lokSabhaName: "Verified Node",
         price: getProfessionalPrice(i),
-        dataYear: "2026-27",
+        dataYear: "2027",
         partsCount: 220
       });
     }
