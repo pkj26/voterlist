@@ -92,18 +92,18 @@ const pages = [];
             mainEntity: [
               {
                 '@type': 'Question',
-                name: 'How can I download booth-wise voter list data in Excel format?',
+                name: 'How to download voter list in excel format assembly wise?',
                 acceptedAnswer: {
                   '@type': 'Answer',
-                  text: 'Select your state and assembly constituency on VoterListExcel.in, review the booth count and pricing, and request delivery via WhatsApp in .xlsx/CSV format.',
+                  text: 'Select your state and assembly constituency on VoterListExcel.in, check the booth count and pricing, and request instant WhatsApp delivery in Excel (.xlsx/CSV) format for 2026-27.',
                 },
               },
               {
                 '@type': 'Question',
-                name: 'Can scanned Hindi or regional language voter list PDFs be converted to Excel?',
+                name: 'Do you convert voter list 2026 PDF download files to Excel?',
                 acceptedAnswer: {
                   '@type': 'Answer',
-                  text: 'Yes. We use specialized OCR processing and manual verification to extract names, EPIC numbers, age, gender, and relative names accurately into sortable Excel sheets.',
+                  text: 'Yes. We convert scanned and digital Hindi or regional language electoral roll PDFs into clean, sortable Excel sheets with EPIC number, name, relative name, age, and gender columns.',
                 },
               },
               {

@@ -524,7 +524,7 @@ const App = () => {
               <div className="relative z-10 px-4">
                 <Badge variant="orange" className="mb-6 scale-110">India's #1 Election Data Provider</Badge>
                 <h1 className="text-5xl md:text-7xl font-black uppercase tracking-tighter mb-6">Win Your <span className="text-transparent bg-clip-text bg-gradient-to-r from-orange-400 to-yellow-300">Election</span></h1>
-                <p className="text-slate-400 text-lg md:text-xl font-medium max-w-2xl mx-auto mb-10">Download 100% Accurate Booth-Wise Voter List Data in Excel. Professional conversion for all Indian states.</p>
+                <p className="text-slate-400 text-lg md:text-xl font-medium max-w-2xl mx-auto mb-10">Download voter list in excel format assembly wise (2026-27). 100% accurate booth-wise voter list 2026 PDF download conversion to Excel for all Indian states.</p>
                 <div className="flex flex-col md:flex-row justify-center gap-4">
                    <button onClick={() => document.getElementById('states-section')?.scrollIntoView({ behavior: 'smooth' })} className="bg-orange-500 hover:bg-orange-600 text-white px-8 py-4 rounded-xl font-black uppercase tracking-widest transition-all flex items-center justify-center gap-2">Download Data <ArrowRight className="w-5 h-5" /></button>
                    <a href={getRoutePath('DATA_CONVERSION')} onClick={makeNavHandler('DATA_CONVERSION')} className="bg-white/10 hover:bg-white/20 text-white px-8 py-4 rounded-xl font-black uppercase tracking-widest transition-all border border-white/10">Convert PDF to Excel</a>
@@ -580,6 +580,24 @@ const App = () => {
                     </a>
                 </div>
             </div>
+
+            <section className="max-w-4xl mx-auto mb-8">
+              <h2 className="text-2xl font-black uppercase tracking-tight text-center mb-6">Frequently Asked Questions</h2>
+              <div className="space-y-4">
+                <div className="bg-slate-50 border border-slate-200 rounded-2xl p-6">
+                  <h3 className="font-black text-slate-900 text-sm mb-2">How to download voter list in excel format assembly wise?</h3>
+                  <p className="text-xs text-slate-600 leading-relaxed">Select your state and assembly constituency on VoterListExcel.in, check the booth count and pricing, and request instant WhatsApp delivery in Excel (.xlsx/CSV) format for 2026-27.</p>
+                </div>
+                <div className="bg-slate-50 border border-slate-200 rounded-2xl p-6">
+                  <h3 className="font-black text-slate-900 text-sm mb-2">Do you convert voter list 2026 PDF download files to Excel?</h3>
+                  <p className="text-xs text-slate-600 leading-relaxed">Yes. We convert scanned and digital Hindi or regional language electoral roll PDFs into clean, sortable Excel sheets with EPIC number, name, relative name, age, and gender columns.</p>
+                </div>
+                <div className="bg-slate-50 border border-slate-200 rounded-2xl p-6">
+                  <h3 className="font-black text-slate-900 text-sm mb-2">Do you provide Form 20 booth-wise election result sheets in Excel?</h3>
+                  <p className="text-xs text-slate-600 leading-relaxed">Yes. Sortable and filterable Form 20 Final Result Sheets in Excel format are available for booth-level trend analysis and weak-booth identification.</p>
+                </div>
+              </div>
+            </section>
           </div>
         );
     }

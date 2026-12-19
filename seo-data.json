@@ -5,17 +5,17 @@
   "routes": {
     "home": {
       "path": "/",
-      "title": "VoterListExcel.in | Booth Wise Voter List Data Download 2027",
-      "description": "Download 2027 Voter List in Excel. Booth-wise data for Punjab, WB, UP. Perfect for Panna Pramukh & political campaign management. Instant WhatsApp Delivery.",
-      "keywords": "voter list excel download, how to convert voter list to excel, pdf to excel voter list, electoral roll data entry, scanned pdf to excel converter, hindi voter list excel, election data cleaning, panna pramukh excel sheet, voter data extraction",
+      "title": "Voter List Download 2026-27 in Excel Format | Assembly Wise",
+      "description": "Download voter list in excel format assembly wise (2026-27). Booth-wise voter list 2026 PDF download conversion to Excel for all Indian states. Instant WhatsApp delivery.",
+      "keywords": "voter list download, voter list in excel format, download voter list in excel format assembly wise, download voter list in excel format, voter list 2026 pdf download, voter list download 2026, 2026 voter list download, download voter list, voter list 2026, voter list excel download, how to convert voter list to excel, pdf to excel voter list, electoral roll data entry, scanned pdf to excel converter, hindi voter list excel, election data cleaning, panna pramukh excel sheet, voter data extraction",
       "changefreq": "daily",
       "priority": "1.0"
     },
     "updatedList2026": {
       "path": "/2027-updated-voter-list",
-      "title": "2027 Updated Voter List Download | All India State-wise Excel Data",
-      "description": "Download the 2027 updated voter list in Excel format for all states and assembly constituencies of India. Booth-wise, accurate data for election campaigns.",
-      "keywords": "2027 updated voter list, India voter list excel, all state voter list, assembly constituency data, election data 2027, booth wise voter list download",
+      "title": "Voter List Download 2026-27 | Assembly Wise Excel Format",
+      "description": "Download voter list in excel format assembly wise for all Indian states (2026-27). Voter list 2026 PDF download converted into accurate booth-wise Excel data.",
+      "keywords": "voter list download 2026, 2026 voter list download, voter list 2026 pdf download, download voter list in excel format assembly wise, voter list in excel format, 2027 updated voter list, India voter list excel, all state voter list, assembly constituency data, election data 2027, booth wise voter list download",
       "changefreq": "weekly",
       "priority": "0.9"
     },
@@ -31,7 +31,7 @@
       "path": "/pdf-to-excel-voter-list",
       "title": "How to Convert Voter List to Excel | PDF to Excel Service 2027",
       "description": "Complete guide on how to convert voter list PDF to Excel. Professional data entry and OCR services for scanned electoral rolls. 100% accuracy guaranteed.",
-      "keywords": "how to convert voter list to excel, pdf to excel voter list conversion, scanned voter list ocr, electoral roll data entry service, bulk pdf to csv election, voter list software india",
+      "keywords": "voter list 2026 pdf download, download voter list in excel format, how to convert voter list to excel, pdf to excel voter list conversion, scanned voter list ocr, electoral roll data entry service, bulk pdf to csv election, voter list software india",
       "changefreq": "weekly",
       "priority": "0.9"
     },
