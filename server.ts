@@ -1,5 +1,6 @@
 import express from 'express';
 import type { Request, Response, NextFunction } from 'express';
+import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { GoogleGenAI } from '@google/genai';
@@ -9,6 +10,384 @@ const __dirname = path.dirname(__filename);
 
 const PORT = Number(process.env.PORT) || 3000;
 const MODEL_NAME = 'gemini-helium';
+
+interface SeoRouteMeta {
+  path: string;
+  title: string;
+  description: string;
+  keywords: string;
+  changefreq: string;
+  priority: string;
+}
+
+interface SeoStateMeta {
+  id: string;
+  slug: string;
+  name: string;
+  totalSeats: number;
+}
+
+interface SeoConfig {
+  siteUrl: string;
+  siteName: string;
+  lastmod: string;
+  routes: Record<'home' | 'updatedList2026' | 'form20' | 'dataConversion' | 'contact', SeoRouteMeta>;
+  states: SeoStateMeta[];
+}
+
+interface ResolvedRouteSeo {
+  status: number;
+  title: string;
+  description: string;
+  keywords: string;
+  canonicalUrl: string;
+  ogType: string;
+  robots: string;
+  jsonLd: Record<string, unknown>;
+}
+
+const seoConfig: SeoConfig = JSON.parse(fs.readFileSync(path.join(__dirname, 'seo-data.json'), 'utf8'));
+const stateSeoBySlug = new Map(seoConfig.states.map((s) => [s.slug, s]));
+
+function escapeHtmlAttr(value: string): string {
+  return value
+    .replaceAll('&', '&amp;')
+    .replaceAll('"', '&quot;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;');
+}
+
+function escapeJsonForScript(data: Record<string, unknown>): string {
+  return JSON.stringify(data).replaceAll('<', '\\u003c');
+}
+
+function escapeXml(value: string): string {
+  return value
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;')
+    .replaceAll('"', '&quot;')
+    .replaceAll("'", '&apos;');
+}
+
+function resolveRouteSeo(pathname: string): ResolvedRouteSeo {
+  const baseUrl = seoConfig.siteUrl;
+  const normalized = pathname.replace(/\/+$/, '').toLowerCase() || '/';
+
+  if (normalized === '/') {
+    const r = seoConfig.routes.home;
+    return {
+      status: 200,
+      title: r.title,
+      description: r.description,
+      keywords: r.keywords,
+      canonicalUrl: `${baseUrl}/`,
+      ogType: 'website',
+      robots: 'index, follow',
+      jsonLd: {
+        '@context': 'https://schema.org',
+        '@graph': [
+          { '@type': 'WebSite', name: seoConfig.siteName, url: `${baseUrl}/`, description: r.description },
+          { '@type': 'Organization', name: seoConfig.siteName, url: `${baseUrl}/`, description: r.description },
+          {
+            '@type': 'Service',
+            name: 'Voter List Excel Download & PDF to Excel Conversion',
+            description: r.description,
+            provider: { '@type': 'Organization', name: seoConfig.siteName, url: `${baseUrl}/` },
+            areaServed: { '@type': 'Country', name: 'India' },
+            offers: { '@type': 'AggregateOffer', priceCurrency: 'INR', lowPrice: '8000', highPrice: '10000' },
+          },
+          {
+            '@type': 'FAQPage',
+            mainEntity: [
+              {
+                '@type': 'Question',
+                name: 'How can I download booth-wise voter list data in Excel format?',
+                acceptedAnswer: {
+                  '@type': 'Answer',
+                  text: 'Select your state and assembly constituency on VoterListExcel.in, review the booth count and pricing, and request delivery via WhatsApp in .xlsx/CSV format.',
+                },
+              },
+              {
+                '@type': 'Question',
+                name: 'Can scanned Hindi or regional language voter list PDFs be converted to Excel?',
+                acceptedAnswer: {
+                  '@type': 'Answer',
+                  text: 'Yes. We use specialized OCR processing and manual verification to extract names, EPIC numbers, age, gender, and relative names accurately into sortable Excel sheets.',
+                },
+              },
+              {
+                '@type': 'Question',
+                name: 'Do you provide Form 20 booth-wise election result sheets in Excel?',
+                acceptedAnswer: {
+                  '@type': 'Answer',
+                  text: 'Yes. Sortable and filterable Form 20 Final Result Sheets in Excel format are available for booth-level trend analysis and weak-booth identification.',
+                },
+              },
+            ],
+          },
+        ],
+      },
+    };
+  }
+
+  if (normalized === seoConfig.routes.updatedList2026.path) {
+    const r = seoConfig.routes.updatedList2026;
+    const canonicalUrl = `${baseUrl}${r.path}`;
+    return {
+      status: 200,
+      title: r.title,
+      description: r.description,
+      keywords: r.keywords,
+      canonicalUrl,
+      ogType: 'website',
+      robots: 'index, follow',
+      jsonLd: {
+        '@context': 'https://schema.org',
+        '@graph': [
+          { '@type': 'CollectionPage', name: '2026 Updated Voter List - All Indian States', description: r.description, url: canonicalUrl },
+          {
+            '@type': 'BreadcrumbList',
+            itemListElement: [
+              { '@type': 'ListItem', position: 1, name: 'Home', item: `${baseUrl}/` },
+              { '@type': 'ListItem', position: 2, name: '2026 Updated Voter List', item: canonicalUrl },
+            ],
+          },
+        ],
+      },
+    };
+  }
+
+  if (normalized === seoConfig.routes.form20.path) {
+    const r = seoConfig.routes.form20;
+    const canonicalUrl = `${baseUrl}${r.path}`;
+    return {
+      status: 200,
+      title: r.title,
+      description: r.description,
+      keywords: r.keywords,
+      canonicalUrl,
+      ogType: 'website',
+      robots: 'index, follow',
+      jsonLd: {
+        '@context': 'https://schema.org',
+        '@graph': [
+          {
+            '@type': 'Service',
+            name: 'Form 20 Election Result Sheet in Excel',
+            description: r.description,
+            url: canonicalUrl,
+            provider: { '@type': 'Organization', name: seoConfig.siteName, url: baseUrl },
+          },
+          {
+            '@type': 'BreadcrumbList',
+            itemListElement: [
+              { '@type': 'ListItem', position: 1, name: 'Home', item: `${baseUrl}/` },
+              { '@type': 'ListItem', position: 2, name: 'Form 20 Excel', item: canonicalUrl },
+            ],
+          },
+        ],
+      },
+    };
+  }
+
+  if (normalized === seoConfig.routes.dataConversion.path) {
+    const r = seoConfig.routes.dataConversion;
+    const canonicalUrl = `${baseUrl}${r.path}`;
+    return {
+      status: 200,
+      title: r.title,
+      description: r.description,
+      keywords: r.keywords,
+      canonicalUrl,
+      ogType: 'article',
+      robots: 'index, follow',
+      jsonLd: {
+        '@context': 'https://schema.org',
+        '@graph': [
+          {
+            '@type': 'HowTo',
+            name: 'How to Convert Voter List PDF to Excel',
+            description: r.description,
+            step: [
+              {
+                '@type': 'HowToStep',
+                position: 1,
+                name: 'Identify PDF Type',
+                text: 'Check if your voter list is a Digital PDF (Searchable) or a Scanned PDF (Image). Scanned lists require OCR technology to extract Hindi or regional languages accurately.',
+              },
+              {
+                '@type': 'HowToStep',
+                position: 2,
+                name: 'OCR Processing (Scanned Lists)',
+                text: 'Use professional OCR tools or manual data entry for Hindi fonts and complex table structures of the Indian Electoral Roll.',
+              },
+              {
+                '@type': 'HowToStep',
+                position: 3,
+                name: 'Data Structuring & Cleaning',
+                text: 'Map extracted records into columns: S.No, EPIC Number, Name, Father/Husband Name, Age, and Gender for Panna Pramukh list generation.',
+              },
+            ],
+          },
+          {
+            '@type': 'BreadcrumbList',
+            itemListElement: [
+              { '@type': 'ListItem', position: 1, name: 'Home', item: `${baseUrl}/` },
+              { '@type': 'ListItem', position: 2, name: 'PDF to Excel Conversion', item: canonicalUrl },
+            ],
+          },
+        ],
+      },
+    };
+  }
+
+  if (normalized === seoConfig.routes.contact.path) {
+    const r = seoConfig.routes.contact;
+    const canonicalUrl = `${baseUrl}${r.path}`;
+    return {
+      status: 200,
+      title: r.title,
+      description: r.description,
+      keywords: r.keywords,
+      canonicalUrl,
+      ogType: 'website',
+      robots: 'index, follow',
+      jsonLd: {
+        '@context': 'https://schema.org',
+        '@graph': [
+          { '@type': 'ContactPage', name: 'Contact VoterListExcel.in', description: r.description, url: canonicalUrl },
+          {
+            '@type': 'BreadcrumbList',
+            itemListElement: [
+              { '@type': 'ListItem', position: 1, name: 'Home', item: `${baseUrl}/` },
+              { '@type': 'ListItem', position: 2, name: 'Contact', item: canonicalUrl },
+            ],
+          },
+        ],
+      },
+    };
+  }
+
+  const slug = normalized.replace(/^\//, '');
+  const state = stateSeoBySlug.get(slug);
+  if (state) {
+    const canonicalUrl = `${baseUrl}/${state.slug}`;
+    const title = `${state.name} Voter List Excel Download 2026 | Verified Booth Data`;
+    const description = `Download official ${state.name} 2026 Voter List in Excel. Accurate booth & ward wise data for ${state.name} elections. Format: CSV/Excel.`;
+    const keywords = `${state.name} voter list excel, how to convert ${state.name} voter list to excel, booth wise data ${state.name}, election roll download`;
+    return {
+      status: 200,
+      title,
+      description,
+      keywords,
+      canonicalUrl,
+      ogType: 'website',
+      robots: 'index, follow',
+      jsonLd: {
+        '@context': 'https://schema.org',
+        '@graph': [
+          {
+            '@type': 'Service',
+            name: `${state.name} Voter List Excel Data 2026`,
+            description,
+            url: canonicalUrl,
+            provider: { '@type': 'Organization', name: seoConfig.siteName, url: baseUrl },
+            areaServed: { '@type': 'State', name: state.name },
+            offers: {
+              '@type': 'AggregateOffer',
+              priceCurrency: 'INR',
+              lowPrice: '8000',
+              highPrice: '10000',
+              offerCount: String(state.totalSeats),
+            },
+          },
+          {
+            '@type': 'BreadcrumbList',
+            itemListElement: [
+              { '@type': 'ListItem', position: 1, name: 'Home', item: `${baseUrl}/` },
+              { '@type': 'ListItem', position: 2, name: '2026 Updated Voter List', item: `${baseUrl}${seoConfig.routes.updatedList2026.path}` },
+              { '@type': 'ListItem', position: 3, name: `${state.name} Voter List Excel`, item: canonicalUrl },
+            ],
+          },
+        ],
+      },
+    };
+  }
+
+  const home = seoConfig.routes.home;
+  return {
+    status: 404,
+    title: home.title,
+    description: home.description,
+    keywords: home.keywords,
+    canonicalUrl: `${baseUrl}/`,
+    ogType: 'website',
+    robots: 'noindex, follow',
+    jsonLd: {
+      '@context': 'https://schema.org',
+      '@type': 'WebSite',
+      name: seoConfig.siteName,
+      url: `${baseUrl}/`,
+    },
+  };
+}
+
+function injectSeoIntoHtml(html: string, seo: ResolvedRouteSeo): string {
+  const safeTitle = escapeHtmlAttr(seo.title);
+  const safeDesc = escapeHtmlAttr(seo.description);
+  const safeKeywords = escapeHtmlAttr(seo.keywords);
+  const safeCanonical = escapeHtmlAttr(seo.canonicalUrl);
+  const safeOgType = escapeHtmlAttr(seo.ogType);
+  const safeRobots = escapeHtmlAttr(seo.robots);
+  const safeJsonLd = escapeJsonForScript(seo.jsonLd);
+
+  return html
+    .replace(/<title>[\s\S]*?<\/title>/i, `<title>${safeTitle}</title>`)
+    .replace(/<meta\s+name="description"\s+content="[^"]*"\s*\/?>/i, `<meta name="description" content="${safeDesc}" />`)
+    .replace(/<meta\s+name="keywords"\s+content="[^"]*"\s*\/?>/i, `<meta name="keywords" content="${safeKeywords}" />`)
+    .replace(/<meta\s+name="robots"\s+content="[^"]*"\s*\/?>/i, `<meta name="robots" content="${safeRobots}" />`)
+    .replace(/<link\s+rel="canonical"\s+href="[^"]*"\s*\/?>/i, `<link rel="canonical" href="${safeCanonical}" />`)
+    .replace(/<meta\s+property="og:type"\s+content="[^"]*"\s*\/?>/i, `<meta property="og:type" content="${safeOgType}" />`)
+    .replace(/<meta\s+property="og:title"\s+content="[^"]*"\s*\/?>/i, `<meta property="og:title" content="${safeTitle}" />`)
+    .replace(/<meta\s+property="og:description"\s+content="[^"]*"\s*\/?>/i, `<meta property="og:description" content="${safeDesc}" />`)
+    .replace(/<meta\s+property="og:url"\s+content="[^"]*"\s*\/?>/i, `<meta property="og:url" content="${safeCanonical}" />`)
+    .replace(/<meta\s+name="twitter:title"\s+content="[^"]*"\s*\/?>/i, `<meta name="twitter:title" content="${safeTitle}" />`)
+    .replace(/<meta\s+name="twitter:description"\s+content="[^"]*"\s*\/?>/i, `<meta name="twitter:description" content="${safeDesc}" />`)
+    .replace(
+      /<script\s+id="structured-data"\s+type="application\/ld\+json">[\s\S]*?<\/script>/i,
+      `<script id="structured-data" type="application/ld+json">${safeJsonLd}</script>`
+    );
+}
+
+function buildSitemapXml(): string {
+  const baseUrl = seoConfig.siteUrl;
+  const lastmod = seoConfig.lastmod;
+  const entries: { loc: string; changefreq: string; priority: string }[] = [
+    ...Object.values(seoConfig.routes).map((r) => ({
+      loc: `${baseUrl}${r.path}`,
+      changefreq: r.changefreq,
+      priority: r.priority,
+    })),
+    ...seoConfig.states.map((s) => ({
+      loc: `${baseUrl}/${s.slug}`,
+      changefreq: 'weekly',
+      priority: '0.8',
+    })),
+  ];
+
+  const urlsXml = entries
+    .map(
+      (entry) => `  <url>\n    <loc>${escapeXml(entry.loc)}</loc>\n    <lastmod>${escapeXml(lastmod)}</lastmod>\n    <changefreq>${escapeXml(entry.changefreq)}</changefreq>\n    <priority>${escapeXml(entry.priority)}</priority>\n  </url>`
+    )
+    .join('\n');
+
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urlsXml}\n</urlset>\n`;
+}
+
+function buildRobotsTxt(): string {
+  return `User-agent: *\nAllow: /\nDisallow: /api/\n\nSitemap: ${seoConfig.siteUrl}/sitemap.xml\n`;
+}
 
 function getGeminiClient(): GoogleGenAI | null {
   const apiKey = process.env.GEMINI_API_KEY?.trim();
@@ -190,12 +569,23 @@ The questions should be unbiased and suitable for a door-to-door survey app. Ret
     }
   });
 
+  app.get('/sitemap.xml', (_req: Request, res: Response) => {
+    res.type('application/xml').send(buildSitemapXml());
+  });
+
+  app.get('/robots.txt', (_req: Request, res: Response) => {
+    res.type('text/plain').send(buildRobotsTxt());
+  });
+
   if (process.env.NODE_ENV === 'production') {
     const distDir = path.resolve(__dirname, 'dist');
-    app.use(express.static(distDir));
+    const indexHtmlTemplate = fs.readFileSync(path.join(distDir, 'index.html'), 'utf8');
+    app.use(express.static(distDir, { index: false }));
     app.use((req: Request, res: Response, next: NextFunction) => {
-      if (req.method === 'GET' && !req.path.startsWith('/api/')) {
-        res.sendFile(path.join(distDir, 'index.html'));
+      if (req.method === 'GET' && !req.path.startsWith('/api/') && !path.extname(req.path)) {
+        const seo = resolveRouteSeo(req.path);
+        const html = injectSeoIntoHtml(indexHtmlTemplate, seo);
+        res.status(seo.status).type('html').send(html);
         return;
       }
       next();
@@ -204,9 +594,27 @@ The questions should be unbiased and suitable for a door-to-door survey app. Ret
     const { createServer: createViteServer } = await import('vite');
     const vite = await createViteServer({
       server: { middlewareMode: true, hmr: false },
-      appType: 'spa',
+      appType: 'custom',
     });
     app.use(vite.middlewares);
+    app.use(async (req: Request, res: Response, next: NextFunction) => {
+      if (req.method === 'GET' && !req.path.startsWith('/api/') && !path.extname(req.path)) {
+        try {
+          const templatePath = path.resolve(__dirname, 'index.html');
+          const rawTemplate = fs.readFileSync(templatePath, 'utf8');
+          const transformed = await vite.transformIndexHtml(req.originalUrl, rawTemplate);
+          const seo = resolveRouteSeo(req.path);
+          const html = injectSeoIntoHtml(transformed, seo);
+          res.status(seo.status).type('html').send(html);
+          return;
+        } catch (err) {
+          vite.ssrFixStacktrace(err as Error);
+          next(err);
+          return;
+        }
+      }
+      next();
+    });
   }
 
   app.listen(PORT, '0.0.0.0', () => {

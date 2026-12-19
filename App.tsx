@@ -7,42 +7,55 @@ import {
 import { INDIAN_STATES, CONTACT_WHATSAPP } from './constants';
 import { StateData, ViewState, AssemblyConstituency } from './types';
 import { getPoliticalInsight } from './services/geminiService';
+import { getPageSEO, getRoutePath, getStatePath, parseRoutePath } from './seo';
+
+// --- Helper to keep meta / canonical / JSON-LD tags synced ---
+const setMetaTag = (selector: string, attrName: string, attrValue: string, content: string) => {
+  let tag = document.querySelector(selector);
+  if (!tag) {
+    tag = document.createElement('meta');
+    tag.setAttribute(attrName, attrValue);
+    document.head.appendChild(tag);
+  }
+  tag.setAttribute('content', content);
+};
 
 // --- Custom Hook for Dynamic SEO ---
 const usePageSEO = (view: ViewState, state: StateData | null) => {
   useEffect(() => {
-    let title = "VoterListExcel.in | Booth Wise Voter List Data Download 2026";
-    let desc = "Download 2026-27 Voter List in Excel. Booth-wise data for Punjab, WB, UP. Perfect for Panna Pramukh & political campaign management. Instant WhatsApp Delivery.";
-    let keywords = "voter list excel download, how to convert voter list to excel, pdf to excel voter list, electoral roll data entry, scanned pdf to excel converter, hindi voter list excel, election data cleaning, panna pramukh excel sheet, voter data extraction";
+    const seo = getPageSEO(view, state);
 
-    if (view === 'STATE_VIEW' && state) {
-      title = `${state.name} Voter List Excel Download 2026 | Verified Booth Data`;
-      desc = `Download official ${state.name} 2026 Voter List in Excel. Accurate booth & ward wise data for ${state.name} elections. Format: CSV/Excel.`;
-      keywords = `${state.name} voter list excel, how to convert ${state.name} voter list to excel, booth wise data ${state.name}, election roll download`;
-    } else if (view === 'DATA_CONVERSION') {
-      title = "How to Convert Voter List to Excel | PDF to Excel Service 2026";
-      desc = "Complete guide on how to convert voter list PDF to Excel. Professional data entry and OCR services for scanned electoral rolls. 100% accuracy guaranteed.";
-      keywords = "how to convert voter list to excel, pdf to excel voter list conversion, scanned voter list ocr, electoral roll data entry service, bulk pdf to csv election, voter list software india";
-    } else if (view === 'CONTACT') {
-      title = "Contact for Bulk Voter Data | VoterListExcel.in";
-      desc = "Get full state voter list excel at 40% discount. Contact our data experts for custom survey formats.";
-    } else if (view === 'FORM20') {
-      title = "Form 20 Result in Excel | Booth Wise Election Analysis Data";
-      desc = "Download Form 20 Final Result Sheet in Excel format. Booth-wise votes for every candidate. Sortable and Filterable Excel Data.";
-      keywords = "form 20 in excel, form 20 excel download, booth wise election result excel, vidhan sabha result excel data";
-    } else if (view === 'UPDATED_LIST_2026') {
-      title = "2026 Updated Voter List Download | All India State-wise Excel Data";
-      desc = "Download the 2026 updated voter list in Excel format for all states and assembly constituencies of India. Booth-wise, accurate data for election campaigns.";
-      keywords = "2026 updated voter list, India voter list excel, all state voter list, assembly constituency data, election data 2026, booth wise voter list download";
+    document.title = seo.title;
+    setMetaTag('meta[name="description"]', 'name', 'description', seo.description);
+    setMetaTag('meta[name="keywords"]', 'name', 'keywords', seo.keywords);
+    setMetaTag('meta[property="og:type"]', 'property', 'og:type', seo.ogType);
+    setMetaTag('meta[property="og:title"]', 'property', 'og:title', seo.title);
+    setMetaTag('meta[property="og:description"]', 'property', 'og:description', seo.description);
+    setMetaTag('meta[property="og:url"]', 'property', 'og:url', seo.canonicalUrl);
+    setMetaTag('meta[name="twitter:title"]', 'name', 'twitter:title', seo.title);
+    setMetaTag('meta[name="twitter:description"]', 'name', 'twitter:description', seo.description);
+
+    let canonical = document.querySelector('link[rel="canonical"]');
+    if (!canonical) {
+      canonical = document.createElement('link');
+      canonical.setAttribute('rel', 'canonical');
+      document.head.appendChild(canonical);
     }
+    canonical.setAttribute('href', seo.canonicalUrl);
 
-    document.title = title;
-    const metaDesc = document.querySelector('meta[name="description"]');
-    if (metaDesc) metaDesc.setAttribute('content', desc);
-    const metaKeywords = document.querySelector('meta[name="keywords"]');
-    if (metaKeywords) metaKeywords.setAttribute('content', keywords);
+    let jsonLdScript = document.getElementById('structured-data') as HTMLScriptElement | null;
+    if (!jsonLdScript) {
+      jsonLdScript = document.createElement('script');
+      jsonLdScript.id = 'structured-data';
+      jsonLdScript.type = 'application/ld+json';
+      document.head.appendChild(jsonLdScript);
+    }
+    jsonLdScript.textContent = JSON.stringify(seo.jsonLd);
   }, [view, state]);
 };
+
+const isPlainLeftClick = (e: React.MouseEvent<HTMLAnchorElement>) =>
+  e.button === 0 && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey;
 
 // --- Components ---
 
@@ -78,9 +91,9 @@ const PremiumLogo = () => (
       <Database className="w-4 h-4" />
     </div>
     <div className="flex flex-col">
-      <h1 className="text-base font-black tracking-tighter text-slate-900 leading-none">
+      <span className="text-base font-black tracking-tighter text-slate-900 leading-none">
         VOTERLIST<span className="text-orange-500">EXCEL</span>
-      </h1>
+      </span>
       <span className="text-[6px] font-bold text-slate-500 uppercase tracking-[0.2em]">Verified Data Hub</span>
     </div>
   </div>
@@ -413,14 +426,24 @@ const UpdatedList2026View = ({ onBack, onStateClick }: { onBack: () => void, onS
 
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
         {filteredStates.map((state) => (
-          <div key={state.id} onClick={() => onStateClick(state)} className="bg-white hover:bg-slate-50 border border-slate-200 hover:border-orange-300 p-6 rounded-xl cursor-pointer transition-all group shadow-sm">
+          <a
+            key={state.id}
+            href={getStatePath(state.id)}
+            onClick={(e) => {
+              if (isPlainLeftClick(e)) {
+                e.preventDefault();
+                onStateClick(state);
+              }
+            }}
+            className="block bg-white hover:bg-slate-50 border border-slate-200 hover:border-orange-300 p-6 rounded-xl cursor-pointer transition-all group shadow-sm"
+          >
             <div className="flex justify-between items-start mb-4">
               <div className="w-12 h-12 bg-slate-100 rounded-lg flex items-center justify-center text-slate-400 font-black text-xl group-hover:bg-orange-500 group-hover:text-white transition-colors">{state.code}</div>
               <Badge variant="slate">{state.totalSeats} Seats</Badge>
             </div>
             <h3 className="text-lg font-black uppercase text-slate-900 group-hover:text-orange-600 transition-colors">{state.name}</h3>
             <p className="text-xs text-slate-500 font-medium mt-1">Browse Constituencies <ChevronRight className="w-3 h-3 inline" /></p>
-          </div>
+          </a>
         ))}
       </div>
     </div>
@@ -429,33 +452,63 @@ const UpdatedList2026View = ({ onBack, onStateClick }: { onBack: () => void, onS
 
 
 const App = () => {
-  const [view, setView] = useState<ViewState>('HOME');
-  const [selectedState, setSelectedState] = useState<StateData | null>(null);
+  const initialRoute = useMemo(() => {
+    if (typeof window === 'undefined') return { view: 'HOME' as ViewState, state: null as StateData | null };
+    return parseRoutePath(window.location.pathname);
+  }, []);
+
+  const [view, setView] = useState<ViewState>(initialRoute.view);
+  const [selectedState, setSelectedState] = useState<StateData | null>(initialRoute.state);
   const [selectedAc, setSelectedAc] = useState<AssemblyConstituency | null>(null);
   const [isPurchaseModalOpen, setIsPurchaseModalOpen] = useState(false);
 
   usePageSEO(view, selectedState);
 
-  const handleStateClick = (state: StateData) => {
-    setSelectedState(state);
-    setView('STATE_VIEW');
+  useEffect(() => {
+    const handlePopState = () => {
+      const next = parseRoutePath(window.location.pathname);
+      setView(next.view);
+      setSelectedState(next.state);
+    };
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
+  }, []);
+
+  const navigate = (nextView: ViewState, nextState: StateData | null = null) => {
+    setView(nextView);
+    setSelectedState(nextState);
+    const targetPath = getRoutePath(nextView, nextState);
+    if (window.location.pathname !== targetPath) {
+      window.history.pushState({}, '', targetPath);
+    }
     window.scrollTo(0, 0);
+  };
+
+  const handleStateClick = (state: StateData) => {
+    navigate('STATE_VIEW', state);
+  };
+
+  const makeNavHandler = (nextView: ViewState, nextState: StateData | null = null) => (e: React.MouseEvent<HTMLAnchorElement>) => {
+    if (isPlainLeftClick(e)) {
+      e.preventDefault();
+      navigate(nextView, nextState);
+    }
   };
 
   const renderContent = () => {
     switch (view) {
       case 'STATE_VIEW':
-        return selectedState ? <StateView state={selectedState} onBack={() => setView('UPDATED_LIST_2026')} onBuy={(ac) => { setSelectedAc(ac); setIsPurchaseModalOpen(true); }} /> : null;
+        return selectedState ? <StateView state={selectedState} onBack={() => navigate('UPDATED_LIST_2026')} onBuy={(ac) => { setSelectedAc(ac); setIsPurchaseModalOpen(true); }} /> : null;
       case 'UPDATED_LIST_2026':
-        return <UpdatedList2026View onBack={() => setView('HOME')} onStateClick={handleStateClick} />;
+        return <UpdatedList2026View onBack={() => navigate('HOME')} onStateClick={handleStateClick} />;
       case 'FORM20':
-        return <Form20View onBack={() => setView('HOME')} />;
+        return <Form20View onBack={() => navigate('HOME')} />;
       case 'DATA_CONVERSION':
-        return <DataConversionView onBack={() => setView('HOME')} />;
+        return <DataConversionView onBack={() => navigate('HOME')} />;
       case 'CONTACT':
         return (
            <div className="max-w-4xl mx-auto px-4 animate-fade-in pb-10">
-              <button onClick={() => setView('HOME')} className="mb-10 text-[9px] font-black uppercase tracking-widest text-slate-500 hover:text-orange-500 flex items-center gap-2"><ArrowLeft className="w-4 h-4" /> BACK</button>
+              <button onClick={() => navigate('HOME')} className="mb-10 text-[9px] font-black uppercase tracking-widest text-slate-500 hover:text-orange-500 flex items-center gap-2"><ArrowLeft className="w-4 h-4" /> BACK</button>
               <div className="bg-white rounded-3xl shadow-xl border border-slate-200 p-10 text-center">
                  <h2 className="text-3xl font-black mb-6">Contact Us</h2>
                  <p className="text-slate-500 mb-8">Fastest response on WhatsApp for all data queries.</p>
@@ -474,27 +527,27 @@ const App = () => {
                 <p className="text-slate-400 text-lg md:text-xl font-medium max-w-2xl mx-auto mb-10">Download 100% Accurate Booth-Wise Voter List Data in Excel. Professional conversion for all Indian states.</p>
                 <div className="flex flex-col md:flex-row justify-center gap-4">
                    <button onClick={() => document.getElementById('states-section')?.scrollIntoView({ behavior: 'smooth' })} className="bg-orange-500 hover:bg-orange-600 text-white px-8 py-4 rounded-xl font-black uppercase tracking-widest transition-all flex items-center justify-center gap-2">Download Data <ArrowRight className="w-5 h-5" /></button>
-                   <button onClick={() => setView('DATA_CONVERSION')} className="bg-white/10 hover:bg-white/20 text-white px-8 py-4 rounded-xl font-black uppercase tracking-widest transition-all border border-white/10">Convert PDF to Excel</button>
+                   <a href={getRoutePath('DATA_CONVERSION')} onClick={makeNavHandler('DATA_CONVERSION')} className="bg-white/10 hover:bg-white/20 text-white px-8 py-4 rounded-xl font-black uppercase tracking-widest transition-all border border-white/10">Convert PDF to Excel</a>
                 </div>
               </div>
             </div>
 
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-20">
-               <div onClick={() => setView('FORM20')} className="bg-emerald-50 hover:bg-emerald-100 p-6 rounded-2xl border border-emerald-100 cursor-pointer transition-all group">
+               <a href={getRoutePath('FORM20')} onClick={makeNavHandler('FORM20')} className="block bg-emerald-50 hover:bg-emerald-100 p-6 rounded-2xl border border-emerald-100 cursor-pointer transition-all group">
                   <FileSpreadsheet className="w-8 h-8 text-emerald-600 mb-3 group-hover:scale-110" />
                   <h3 className="font-black text-slate-900 uppercase text-sm">Form 20 Excel</h3>
                   <p className="text-[10px] text-slate-500 font-bold mt-1">Booth Wise Result</p>
-               </div>
-               <div onClick={() => setView('DATA_CONVERSION')} className="bg-purple-50 hover:bg-purple-100 p-6 rounded-2xl border border-purple-100 cursor-pointer transition-all group">
+               </a>
+               <a href={getRoutePath('DATA_CONVERSION')} onClick={makeNavHandler('DATA_CONVERSION')} className="block bg-purple-50 hover:bg-purple-100 p-6 rounded-2xl border border-purple-100 cursor-pointer transition-all group">
                   <FileSearch className="w-8 h-8 text-purple-600 mb-3 group-hover:scale-110" />
                   <h3 className="font-black text-slate-900 uppercase text-sm">PDF to Excel</h3>
                   <p className="text-[10px] text-slate-500 font-bold mt-1">Guide & Service</p>
-               </div>
-               <div onClick={() => setView('UPDATED_LIST_2026')} className="bg-blue-50 hover:bg-blue-100 p-6 rounded-2xl border border-blue-100 cursor-pointer transition-all group">
+               </a>
+               <a href={getRoutePath('UPDATED_LIST_2026')} onClick={makeNavHandler('UPDATED_LIST_2026')} className="block bg-blue-50 hover:bg-blue-100 p-6 rounded-2xl border border-blue-100 cursor-pointer transition-all group">
                   <Layers className="w-8 h-8 text-blue-600 mb-3 group-hover:scale-110" />
                   <h3 className="font-black text-slate-900 uppercase text-sm">2026 Updated List</h3>
                   <p className="text-[10px] text-slate-500 font-bold mt-1">All India Data</p>
-               </div>
+               </a>
                <div onClick={() => window.open(`https://wa.me/${CONTACT_WHATSAPP}`, '_blank')} className="bg-orange-50 hover:bg-orange-100 p-6 rounded-2xl border border-orange-100 cursor-pointer transition-all group">
                   <Phone className="w-8 h-8 text-orange-600 mb-3 group-hover:scale-110" />
                   <h3 className="font-black text-slate-900 uppercase text-sm">Bulk Quote</h3>
@@ -506,20 +559,25 @@ const App = () => {
                <h2 className="text-2xl font-black uppercase tracking-tight text-center mb-8">Select Your State</h2>
                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
                   {INDIAN_STATES.slice(0, 8).map((state) => (
-                     <div key={state.id} onClick={() => handleStateClick(state)} className="bg-white hover:bg-slate-50 border border-slate-200 hover:border-orange-300 p-6 rounded-xl cursor-pointer transition-all group shadow-sm">
+                     <a
+                       key={state.id}
+                       href={getStatePath(state.id)}
+                       onClick={makeNavHandler('STATE_VIEW', state)}
+                       className="block bg-white hover:bg-slate-50 border border-slate-200 hover:border-orange-300 p-6 rounded-xl cursor-pointer transition-all group shadow-sm"
+                     >
                         <div className="flex justify-between items-start mb-4">
                            <div className="w-12 h-12 bg-slate-100 rounded-lg flex items-center justify-center text-slate-400 font-black text-xl group-hover:bg-orange-500 group-hover:text-white transition-colors">{state.code}</div>
                            <Badge variant="slate">{state.totalSeats} Seats</Badge>
                         </div>
                         <h3 className="text-lg font-black uppercase text-slate-900 group-hover:text-orange-600 transition-colors">{state.name}</h3>
                         <p className="text-xs text-slate-500 font-medium mt-1">Browse Constituencies <ChevronRight className="w-3 h-3 inline" /></p>
-                     </div>
+                     </a>
                   ))}
                </div>
                 <div className="text-center mt-8">
-                    <button onClick={() => setView('UPDATED_LIST_2026')} className="bg-slate-900 hover:bg-orange-500 text-white px-8 py-3 rounded-lg text-xs font-black uppercase tracking-widest transition-colors flex items-center gap-2 mx-auto">
+                    <a href={getRoutePath('UPDATED_LIST_2026')} onClick={makeNavHandler('UPDATED_LIST_2026')} className="bg-slate-900 hover:bg-orange-500 text-white px-8 py-3 rounded-lg text-xs font-black uppercase tracking-widest transition-colors inline-flex items-center gap-2 mx-auto">
                         View All States <ArrowRight className="w-4 h-4" />
-                    </button>
+                    </a>
                 </div>
             </div>
           </div>
@@ -531,13 +589,13 @@ const App = () => {
     <div className="min-h-screen bg-white font-sans selection:bg-orange-100 selection:text-orange-900">
       <nav className="sticky top-0 z-50 bg-white/80 backdrop-blur-md border-b border-slate-100">
         <div className="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between">
-          <div onClick={() => setView('HOME')}><PremiumLogo /></div>
+          <a href="/" onClick={makeNavHandler('HOME')}><PremiumLogo /></a>
           <div className="hidden md:flex items-center gap-8">
-             <button onClick={() => setView('HOME')} className={`text-xs font-bold uppercase tracking-widest ${view === 'HOME' ? 'text-orange-500' : 'text-slate-600'}`}>Home</button>
-             <button onClick={() => setView('UPDATED_LIST_2026')} className={`text-xs font-bold uppercase tracking-widest ${view === 'UPDATED_LIST_2026' ? 'text-orange-500' : 'text-slate-600'}`}>2026 List</button>
-             <button onClick={() => setView('FORM20')} className={`text-xs font-bold uppercase tracking-widest ${view === 'FORM20' ? 'text-orange-500' : 'text-slate-600'}`}>Form 20</button>
-             <button onClick={() => setView('DATA_CONVERSION')} className={`text-xs font-bold uppercase tracking-widest ${view === 'DATA_CONVERSION' ? 'text-orange-500' : 'text-slate-600'}`}>Convert PDF</button>
-             <button onClick={() => setView('CONTACT')} className="bg-slate-900 hover:bg-slate-800 text-white px-4 py-2 rounded-lg text-[10px] font-black uppercase tracking-widest transition-colors">Support</button>
+             <a href="/" onClick={makeNavHandler('HOME')} className={`text-xs font-bold uppercase tracking-widest ${view === 'HOME' ? 'text-orange-500' : 'text-slate-600'}`}>Home</a>
+             <a href={getRoutePath('UPDATED_LIST_2026')} onClick={makeNavHandler('UPDATED_LIST_2026')} className={`text-xs font-bold uppercase tracking-widest ${view === 'UPDATED_LIST_2026' ? 'text-orange-500' : 'text-slate-600'}`}>2026 List</a>
+             <a href={getRoutePath('FORM20')} onClick={makeNavHandler('FORM20')} className={`text-xs font-bold uppercase tracking-widest ${view === 'FORM20' ? 'text-orange-500' : 'text-slate-600'}`}>Form 20</a>
+             <a href={getRoutePath('DATA_CONVERSION')} onClick={makeNavHandler('DATA_CONVERSION')} className={`text-xs font-bold uppercase tracking-widest ${view === 'DATA_CONVERSION' ? 'text-orange-500' : 'text-slate-600'}`}>Convert PDF</a>
+             <a href={getRoutePath('CONTACT')} onClick={makeNavHandler('CONTACT')} className="bg-slate-900 hover:bg-slate-800 text-white px-4 py-2 rounded-lg text-[10px] font-black uppercase tracking-widest transition-colors">Support</a>
           </div>
         </div>
       </nav>
@@ -547,22 +605,22 @@ const App = () => {
       <footer className="bg-slate-50 border-t border-slate-200 py-12 px-4 mt-auto">
          <div className="max-w-7xl mx-auto grid md:grid-cols-4 gap-8 mb-8">
             <div className="md:col-span-2">
-               <PremiumLogo />
+               <a href="/" onClick={makeNavHandler('HOME')} className="inline-block"><PremiumLogo /></a>
                <p className="text-xs text-slate-500 mt-4 leading-relaxed max-w-sm">VoterListExcel.in provides premium electoral data solutions for 2026. Specializing in "How to convert voter list to excel" and booth-wise analysis.</p>
             </div>
             <div>
                <h4 className="font-bold text-slate-900 uppercase text-xs tracking-widest mb-4">Services</h4>
                <ul className="space-y-2 text-xs text-slate-500 font-medium">
-                  <li onClick={() => setView('DATA_CONVERSION')} className="cursor-pointer hover:text-orange-500 underline underline-offset-4 decoration-slate-200">PDF to Excel Conversion Guide</li>
-                  <li onClick={() => setView('FORM20')} className="cursor-pointer hover:text-orange-500">Booth Wise Results</li>
-                  <li onClick={() => setView('CONTACT')} className="cursor-pointer hover:text-orange-500">Bulk Data Supply</li>
+                  <li><a href={getRoutePath('DATA_CONVERSION')} onClick={makeNavHandler('DATA_CONVERSION')} className="cursor-pointer hover:text-orange-500 underline underline-offset-4 decoration-slate-200">PDF to Excel Conversion Guide</a></li>
+                  <li><a href={getRoutePath('FORM20')} onClick={makeNavHandler('FORM20')} className="cursor-pointer hover:text-orange-500">Booth Wise Results</a></li>
+                  <li><a href={getRoutePath('CONTACT')} onClick={makeNavHandler('CONTACT')} className="cursor-pointer hover:text-orange-500">Bulk Data Supply</a></li>
                </ul>
             </div>
             <div>
                <h4 className="font-bold text-slate-900 uppercase text-xs tracking-widest mb-4">Help</h4>
                <ul className="space-y-2 text-xs text-slate-500 font-medium">
                   <li className="cursor-pointer hover:text-orange-500">Terms & Privacy</li>
-                  <li onClick={() => setView('CONTACT')} className="cursor-pointer hover:text-orange-500">Contact Support</li>
+                  <li><a href={getRoutePath('CONTACT')} onClick={makeNavHandler('CONTACT')} className="cursor-pointer hover:text-orange-500">Contact Support</a></li>
                </ul>
             </div>
          </div>

@@ -1,0 +1,80 @@
+{
+  "siteUrl": "https://voterlistexcel.in",
+  "siteName": "VoterListExcel.in",
+  "lastmod": "2026-12-19",
+  "routes": {
+    "home": {
+      "path": "/",
+      "title": "VoterListExcel.in | Booth Wise Voter List Data Download 2026",
+      "description": "Download 2026-27 Voter List in Excel. Booth-wise data for Punjab, WB, UP. Perfect for Panna Pramukh & political campaign management. Instant WhatsApp Delivery.",
+      "keywords": "voter list excel download, how to convert voter list to excel, pdf to excel voter list, electoral roll data entry, scanned pdf to excel converter, hindi voter list excel, election data cleaning, panna pramukh excel sheet, voter data extraction",
+      "changefreq": "daily",
+      "priority": "1.0"
+    },
+    "updatedList2026": {
+      "path": "/2026-updated-voter-list",
+      "title": "2026 Updated Voter List Download | All India State-wise Excel Data",
+      "description": "Download the 2026 updated voter list in Excel format for all states and assembly constituencies of India. Booth-wise, accurate data for election campaigns.",
+      "keywords": "2026 updated voter list, India voter list excel, all state voter list, assembly constituency data, election data 2026, booth wise voter list download",
+      "changefreq": "weekly",
+      "priority": "0.9"
+    },
+    "form20": {
+      "path": "/form-20-excel",
+      "title": "Form 20 Result in Excel | Booth Wise Election Analysis Data",
+      "description": "Download Form 20 Final Result Sheet in Excel format. Booth-wise votes for every candidate. Sortable and Filterable Excel Data.",
+      "keywords": "form 20 in excel, form 20 excel download, booth wise election result excel, vidhan sabha result excel data",
+      "changefreq": "weekly",
+      "priority": "0.9"
+    },
+    "dataConversion": {
+      "path": "/pdf-to-excel-voter-list",
+      "title": "How to Convert Voter List to Excel | PDF to Excel Service 2026",
+      "description": "Complete guide on how to convert voter list PDF to Excel. Professional data entry and OCR services for scanned electoral rolls. 100% accuracy guaranteed.",
+      "keywords": "how to convert voter list to excel, pdf to excel voter list conversion, scanned voter list ocr, electoral roll data entry service, bulk pdf to csv election, voter list software india",
+      "changefreq": "weekly",
+      "priority": "0.9"
+    },
+    "contact": {
+      "path": "/contact",
+      "title": "Contact for Bulk Voter Data | VoterListExcel.in",
+      "description": "Get full state voter list excel at 40% discount. Contact our data experts for custom survey formats.",
+      "keywords": "contact voterlistexcel, bulk voter list excel, election data whatsapp, custom voter survey excel",
+      "changefreq": "monthly",
+      "priority": "0.8"
+    }
+  },
+  "states": [
+    { "id": "ap", "slug": "andhra-pradesh-voter-list-excel", "name": "Andhra Pradesh", "totalSeats": 175 },
+    { "id": "ar", "slug": "arunachal-pradesh-voter-list-excel", "name": "Arunachal Pradesh", "totalSeats": 60 },
+    { "id": "as", "slug": "assam-voter-list-excel", "name": "Assam", "totalSeats": 126 },
+    { "id": "br", "slug": "bihar-voter-list-excel", "name": "Bihar", "totalSeats": 243 },
+    { "id": "cg", "slug": "chhattisgarh-voter-list-excel", "name": "Chhattisgarh", "totalSeats": 90 },
+    { "id": "dl", "slug": "delhi-voter-list-excel", "name": "Delhi", "totalSeats": 70 },
+    { "id": "ga", "slug": "goa-voter-list-excel", "name": "Goa", "totalSeats": 40 },
+    { "id": "gj", "slug": "gujarat-voter-list-excel", "name": "Gujarat", "totalSeats": 182 },
+    { "id": "hr", "slug": "haryana-voter-list-excel", "name": "Haryana", "totalSeats": 90 },
+    { "id": "hp", "slug": "himachal-pradesh-voter-list-excel", "name": "Himachal Pradesh", "totalSeats": 68 },
+    { "id": "jk", "slug": "jammu-and-kashmir-voter-list-excel", "name": "Jammu and Kashmir", "totalSeats": 90 },
+    { "id": "jh", "slug": "jharkhand-voter-list-excel", "name": "Jharkhand", "totalSeats": 81 },
+    { "id": "ka", "slug": "karnataka-voter-list-excel", "name": "Karnataka", "totalSeats": 224 },
+    { "id": "kl", "slug": "kerala-voter-list-excel", "name": "Kerala", "totalSeats": 140 },
+    { "id": "mp", "slug": "madhya-pradesh-voter-list-excel", "name": "Madhya Pradesh", "totalSeats": 230 },
+    { "id": "mh", "slug": "maharashtra-voter-list-excel", "name": "Maharashtra", "totalSeats": 288 },
+    { "id": "mn", "slug": "manipur-voter-list-excel", "name": "Manipur", "totalSeats": 60 },
+    { "id": "ml", "slug": "meghalaya-voter-list-excel", "name": "Meghalaya", "totalSeats": 60 },
+    { "id": "mz", "slug": "mizoram-voter-list-excel", "name": "Mizoram", "totalSeats": 40 },
+    { "id": "nl", "slug": "nagaland-voter-list-excel", "name": "Nagaland", "totalSeats": 60 },
+    { "id": "od", "slug": "odisha-voter-list-excel", "name": "Odisha", "totalSeats": 147 },
+    { "id": "py", "slug": "puducherry-voter-list-excel", "name": "Puducherry", "totalSeats": 30 },
+    { "id": "pb", "slug": "punjab-voter-list-excel", "name": "Punjab", "totalSeats": 117 },
+    { "id": "rj", "slug": "rajasthan-voter-list-excel", "name": "Rajasthan", "totalSeats": 200 },
+    { "id": "sk", "slug": "sikkim-voter-list-excel", "name": "Sikkim", "totalSeats": 32 },
+    { "id": "tn", "slug": "tamil-nadu-voter-list-excel", "name": "Tamil Nadu", "totalSeats": 234 },
+    { "id": "ts", "slug": "telangana-voter-list-excel", "name": "Telangana", "totalSeats": 119 },
+    { "id": "tr", "slug": "tripura-voter-list-excel", "name": "Tripura", "totalSeats": 60 },
+    { "id": "up", "slug": "uttar-pradesh-voter-list-excel", "name": "Uttar Pradesh", "totalSeats": 403 },
+    { "id": "uk", "slug": "uttarakhand-voter-list-excel", "name": "Uttarakhand", "totalSeats": 70 },
+    { "id": "wb", "slug": "west-bengal-voter-list-excel", "name": "West Bengal", "totalSeats": 294 }
+  ]
+}
