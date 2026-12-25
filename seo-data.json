@@ -5,9 +5,9 @@
   "routes": {
     "home": {
       "path": "/",
-      "title": "Voter List Download 2026-27 in Excel Format | Assembly Wise",
-      "description": "Download voter list in excel format assembly wise (2026-27). Booth-wise voter list 2026 PDF download conversion to Excel for all Indian states. Instant WhatsApp delivery.",
-      "keywords": "voter list download, voter list in excel format, download voter list in excel format assembly wise, download voter list in excel format, voter list 2026 pdf download, voter list download 2026, 2026 voter list download, download voter list, voter list 2026, voter list excel download, how to convert voter list to excel, pdf to excel voter list, electoral roll data entry, scanned pdf to excel converter, hindi voter list excel, election data cleaning, panna pramukh excel sheet, voter data extraction",
+      "title": "Voter List in Excel Format | Assembly Wise Download (2026-27)",
+      "description": "Download voter list in excel format assembly wise (2026-27). Paid booth-wise .xlsx data & PDF to Excel conversion for political campaigns (₹8,000–₹10,000/AC).",
+      "keywords": "voter list in excel format, download voter list in excel format assembly wise, download voter list in excel format, voter list excel download, pdf to excel voter list, election data cleaning, panna pramukh excel sheet, bulk voter list excel, form 20 excel",
       "changefreq": "daily",
       "priority": "1.0"
     },

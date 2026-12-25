@@ -100,15 +100,264 @@ const PremiumLogo = () => (
   </div>
 );
 
-const FloatingWhatsApp = () => (
+interface InquiryContext {
+  service: string;
+  stateName?: string;
+  acName?: string;
+  price?: number;
+}
+
+const InquiryQualifierModal = ({
+  isOpen,
+  onClose,
+  context,
+}: {
+  isOpen: boolean;
+  onClose: () => void;
+  context: InquiryContext | null;
+}) => {
+  const [step, setStep] = useState<'INTENT' | 'PERSONAL' | 'BUYER'>('INTENT');
+  const [buyerName, setBuyerName] = useState('');
+  const [buyerState, setBuyerState] = useState('');
+  const [buyerAc, setBuyerAc] = useState('');
+  const [buyerRole, setBuyerRole] = useState('Election Candidate');
+  const [confirmedPaid, setConfirmedPaid] = useState(false);
+
+  useEffect(() => {
+    if (isOpen) {
+      setStep('INTENT');
+      setBuyerName('');
+      setBuyerState(context?.stateName || '');
+      setBuyerAc(context?.acName || '');
+      setBuyerRole('Election Candidate');
+      setConfirmedPaid(false);
+    }
+  }, [isOpen, context]);
+
+  if (!isOpen) return null;
+
+  const canSubmit =
+    buyerName.trim().length >= 2 &&
+    buyerState.trim().length > 0 &&
+    buyerAc.trim().length >= 2 &&
+    confirmedPaid;
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!canSubmit) return;
+    const lines = [
+      '*PAID BULK EXCEL INQUIRY*',
+      `Service: ${context?.service || 'Bulk Voter List Excel'}`,
+      `Name: ${buyerName.trim()}`,
+      `Role: ${buyerRole}`,
+      `State: ${buyerState}`,
+      `AC / Vidhan Sabha: ${buyerAc.trim()}`,
+      context?.price ? `Listed AC Price: ₹${context.price}` : 'Budget Confirmed: ₹8,000–₹10,000 per AC',
+    ];
+    const url = `https://wa.me/${CONTACT_WHATSAPP}?text=${encodeURIComponent(lines.join('\n'))}`;
+    window.open(url, '_blank', 'noopener,noreferrer');
+    onClose();
+  };
+
+  return (
+    <div className="fixed inset-0 z-[200] flex items-center justify-center p-4 bg-slate-900/70 backdrop-blur-sm animate-fade-in">
+      <div className="bg-white w-full max-w-md rounded-2xl shadow-2xl overflow-hidden border border-slate-200">
+        <div className="bg-slate-900 p-5 text-white flex justify-between items-start gap-3">
+          <div>
+            <Badge variant="orange" className="mb-2">Quick Verification</Badge>
+            <h3 className="text-lg font-black uppercase tracking-tight">
+              {step === 'INTENT' && 'Aapko Kya Chahiye?'}
+              {step === 'PERSONAL' && 'Official ECI Free Portal'}
+              {step === 'BUYER' && 'Bulk Excel Order Details'}
+            </h3>
+          </div>
+          <button onClick={onClose} aria-label="Close modal" className="bg-white/10 p-2 rounded-full hover:bg-white/20 transition-colors">
+            <X className="w-4 h-4" />
+          </button>
+        </div>
+
+        <div className="p-6">
+          {step === 'INTENT' && (
+            <div className="space-y-3">
+              <p className="text-xs text-slate-500 font-medium mb-4">
+                Sahi service par jaane ke liye apna option chunein:
+              </p>
+
+              <button
+                onClick={() => setStep('BUYER')}
+                className="w-full text-left p-4 rounded-xl border-2 border-orange-200 bg-orange-50 hover:border-orange-500 transition-all group"
+              >
+                <div className="flex items-center justify-between gap-2 mb-1">
+                  <span className="font-black text-slate-900 text-sm uppercase">Buy Bulk Voter List in Excel</span>
+                  <ArrowRight className="w-4 h-4 text-orange-600 group-hover:translate-x-0.5 transition-transform shrink-0" />
+                </div>
+                <p className="text-[11px] text-slate-600 font-medium">
+                  Paid Service (₹8,000–₹10,000 per Vidhan Sabha / AC) • Political Campaigns & Agencies Only
+                </p>
+              </button>
+
+              <button
+                onClick={() => setStep('PERSONAL')}
+                className="w-full text-left p-4 rounded-xl border-2 border-blue-100 bg-blue-50/70 hover:border-blue-400 transition-all group"
+              >
+                <div className="flex items-center justify-between gap-2 mb-1">
+                  <span className="font-black text-slate-900 text-sm uppercase">Naam Check / Add / Correction</span>
+                  <ExternalLink className="w-4 h-4 text-blue-600 shrink-0" />
+                </div>
+                <p className="text-[11px] text-slate-600 font-medium">
+                  Apna naam voter list mein add, check, ya Voter ID card download karna hai (100% Free ECI Portal)
+                </p>
+              </button>
+            </div>
+          )}
+
+          {step === 'PERSONAL' && (
+            <div className="space-y-4">
+              <div className="bg-amber-50 border border-amber-200 rounded-xl p-4">
+                <p className="text-xs font-black text-amber-900 mb-1">WhatsApp Support Is Not Available For This</p>
+                <p className="text-xs text-amber-800 leading-relaxed">
+                  Hum voter list mein kisi ka naam <b>add, check, ya correct nahi karte</b>. Ye sab kaam Bharat Sarkar ke official Election Commission portal par <b>100% Free</b> hota hai.
+                </p>
+              </div>
+
+              <div className="space-y-2.5">
+                <a
+                  href="https://electoralsearch.eci.gov.in/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full bg-blue-600 hover:bg-blue-700 text-white py-3.5 px-4 rounded-xl font-black uppercase tracking-widest text-xs flex items-center justify-center gap-2 transition-colors"
+                >
+                  Check Name Online (Free) <ExternalLink className="w-4 h-4" />
+                </a>
+                <a
+                  href="https://voters.eci.gov.in/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full bg-slate-900 hover:bg-slate-800 text-white py-3.5 px-4 rounded-xl font-black uppercase tracking-widest text-xs flex items-center justify-center gap-2 transition-colors"
+                >
+                  Add Name / Form 6 / e-EPIC (Free) <ExternalLink className="w-4 h-4" />
+                </a>
+              </div>
+
+              <button
+                onClick={() => setStep('INTENT')}
+                className="w-full text-[10px] font-black uppercase tracking-widest text-slate-400 hover:text-slate-600 pt-1"
+              >
+                ← Go Back
+              </button>
+            </div>
+          )}
+
+          {step === 'BUYER' && (
+            <form onSubmit={handleSubmit} className="space-y-3.5">
+              <div className="bg-emerald-50 border border-emerald-200 rounded-xl px-3.5 py-2.5 text-[11px] font-bold text-emerald-800">
+                {context?.price
+                  ? `${context.service} • Listed Price: ₹${context.price}`
+                  : 'Paid Bulk Excel Data: ₹8,000–₹10,000 per Assembly Constituency (AC)'}
+              </div>
+
+              <div>
+                <label className="block text-[10px] font-black uppercase tracking-widest text-slate-500 mb-1">Your Name *</label>
+                <input
+                  type="text"
+                  required
+                  value={buyerName}
+                  onChange={(e) => setBuyerName(e.target.value)}
+                  placeholder="Enter your full name"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm font-medium focus:border-orange-500 focus:ring-2 focus:ring-orange-100 outline-none"
+                />
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label className="block text-[10px] font-black uppercase tracking-widest text-slate-500 mb-1">State *</label>
+                  <select
+                    required
+                    value={buyerState}
+                    onChange={(e) => setBuyerState(e.target.value)}
+                    className="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-sm font-medium bg-white focus:border-orange-500 focus:ring-2 focus:ring-orange-100 outline-none"
+                  >
+                    <option value="">Select State</option>
+                    {INDIAN_STATES.map((s) => (
+                      <option key={s.id} value={s.name}>{s.name}</option>
+                    ))}
+                  </select>
+                </div>
+                <div>
+                  <label className="block text-[10px] font-black uppercase tracking-widest text-slate-500 mb-1">Your Role *</label>
+                  <select
+                    value={buyerRole}
+                    onChange={(e) => setBuyerRole(e.target.value)}
+                    className="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-sm font-medium bg-white focus:border-orange-500 focus:ring-2 focus:ring-orange-100 outline-none"
+                  >
+                    <option>Election Candidate</option>
+                    <option>Political Campaign Team</option>
+                    <option>Election Agency / Consultant</option>
+                    <option>Survey / Research Team</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label className="block text-[10px] font-black uppercase tracking-widest text-slate-500 mb-1">Assembly Constituency (Vidhan Sabha) *</label>
+                <input
+                  type="text"
+                  required
+                  value={buyerAc}
+                  onChange={(e) => setBuyerAc(e.target.value)}
+                  placeholder="e.g., Ludhiana West / Full State"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm font-medium focus:border-orange-500 focus:ring-2 focus:ring-orange-100 outline-none"
+                />
+              </div>
+
+              <label className="flex items-start gap-2.5 p-3 rounded-xl bg-slate-50 border border-slate-200 cursor-pointer">
+                <input
+                  type="checkbox"
+                  checked={confirmedPaid}
+                  onChange={(e) => setConfirmedPaid(e.target.checked)}
+                  className="mt-0.5 accent-orange-500 w-4 h-4 shrink-0"
+                />
+                <span className="text-[11px] text-slate-700 font-medium leading-snug">
+                  Main confirm karta/karti hoon ki mujhe <b>Paid Bulk Excel Data</b> (₹8,000–₹10,000 per AC) chahiye. Mujhe voter list mein naam add, check ya correction nahi karwana.
+                </span>
+              </label>
+
+              <button
+                type="submit"
+                disabled={!canSubmit}
+                className={`w-full py-3.5 rounded-xl font-black uppercase tracking-widest text-xs flex items-center justify-center gap-2 transition-all ${
+                  canSubmit
+                    ? 'bg-[#25D366] hover:bg-[#20bd5a] text-white shadow-lg'
+                    : 'bg-slate-200 text-slate-400 cursor-not-allowed'
+                }`}
+              >
+                <MessageSquare className="w-4 h-4" /> Continue to WhatsApp
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setStep('INTENT')}
+                className="w-full text-[10px] font-black uppercase tracking-widest text-slate-400 hover:text-slate-600"
+              >
+                ← Go Back
+              </button>
+            </form>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+};
+
+const FloatingWhatsApp = ({ onOpen }: { onOpen: () => void }) => (
   <div className="fixed bottom-6 right-6 z-[999] group flex items-center gap-3">
     <div className="bg-white border border-slate-200 text-slate-800 px-3 py-2 rounded-lg text-[10px] font-black uppercase tracking-widest opacity-0 group-hover:opacity-100 transition-opacity shadow-xl">
-      Bulk Excel Data Only
+      Bulk Excel Data (Paid)
     </div>
     <button 
-      onClick={() => window.open(`https://wa.me/${CONTACT_WHATSAPP}?text=Hi, I want to inquire about Bulk Voter List Excel Data (Assembly Wise).`, '_blank')}
-      className="w-14 h-14 bg-[#25D366] text-white rounded-full flex items-center justify-center shadow-[0_4px_15px_rgba(37,211,102,0.4)] hover:scale-110 transition-transform active:scale-95 animate-pulse"
-      aria-label="WhatsApp for Bulk Voter List Excel Data Only"
+      onClick={onOpen}
+      className="w-14 h-14 bg-[#25D366] text-white rounded-full flex items-center justify-center shadow-[0_4px_15px_rgba(37,211,102,0.4)] hover:scale-110 transition-transform active:scale-95"
+      aria-label="Inquire about Paid Bulk Voter List Excel Data"
     >
       <MessageSquare className="w-7 h-7" />
     </button>
@@ -138,7 +387,7 @@ const LegalDisclaimer = () => (
    </section>
 );
 
-const DataConversionView = ({ onBack }: { onBack: () => void }) => (
+const DataConversionView = ({ onBack, onInquire }: { onBack: () => void, onInquire: (ctx: InquiryContext) => void }) => (
   <div className="max-w-6xl mx-auto px-4 animate-fade-in pb-10">
     <button onClick={onBack} className="flex items-center gap-2 text-slate-500 hover:text-purple-600 text-[9px] font-black uppercase tracking-widest mb-10 group transition-all">
       <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" /> BACK TO HOME
@@ -237,10 +486,10 @@ const DataConversionView = ({ onBack }: { onBack: () => void }) => (
           <h3 className="font-black uppercase tracking-tight text-xl mb-4">Request Quote</h3>
           <p className="text-purple-200 text-xs mb-6">Send us a sample PDF, and we will share a free Excel sample within 1 hour.</p>
           <button 
-             onClick={() => window.open(`https://wa.me/${CONTACT_WHATSAPP}?text=I want to convert my Voter List PDF to Excel. Please check sample.`, '_blank')}
+             onClick={() => onInquire({ service: 'PDF to Excel Conversion Sample' })}
              className="w-full bg-[#25D366] text-white py-4 rounded-xl font-black uppercase tracking-widest flex items-center justify-center gap-2 shadow-lg shadow-green-900/50 hover:scale-105 transition-all"
           >
-             <MessageSquare className="w-5 h-5" /> WhatsApp Sample
+             <MessageSquare className="w-5 h-5" /> Request Excel Sample
           </button>
         </div>
 
@@ -259,7 +508,7 @@ const DataConversionView = ({ onBack }: { onBack: () => void }) => (
   </div>
 );
 
-const PurchaseModal = ({ isOpen, onClose, ac, stateName }: { isOpen: boolean, onClose: () => void, ac: AssemblyConstituency | null, stateName?: string }) => {
+const PurchaseModal = ({ isOpen, onClose, ac, stateName, onInquire }: { isOpen: boolean, onClose: () => void, ac: AssemblyConstituency | null, stateName?: string, onInquire: (ctx: InquiryContext) => void }) => {
    if (!isOpen || !ac) return null;
    return (
       <div className="fixed inset-0 z-[150] flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm animate-fade-in">
@@ -297,7 +546,10 @@ const PurchaseModal = ({ isOpen, onClose, ac, stateName }: { isOpen: boolean, on
                </div>
 
                <button 
-                  onClick={() => window.open(`https://wa.me/${CONTACT_WHATSAPP}?text=I want to buy Voter List Excel for *${ac.name} (${stateName})*. Please share payment details.`, '_blank')}
+                  onClick={() => {
+                    onClose();
+                    onInquire({ service: 'Buy Voter List Excel', stateName, acName: ac.name, price: ac.price });
+                  }}
                   className="w-full bg-[#25D366] hover:bg-[#20bd5a] text-white py-4 rounded-xl font-black uppercase tracking-widest flex items-center justify-center gap-2 shadow-lg shadow-green-200 transition-all active:scale-95"
                >
                   <MessageSquare className="w-5 h-5" /> Buy via WhatsApp
@@ -377,7 +629,7 @@ const StateView = ({ state, onBack, onBuy }: { state: StateData, onBack: () => v
    );
 };
 
-const Form20View = ({ onBack }: { onBack: () => void }) => (
+const Form20View = ({ onBack, onInquire }: { onBack: () => void, onInquire: (ctx: InquiryContext) => void }) => (
    <div className="max-w-6xl mx-auto px-4 animate-fade-in pb-10">
       <button onClick={onBack} className="flex items-center gap-2 text-slate-500 hover:text-emerald-600 text-[9px] font-black uppercase tracking-widest mb-10 group transition-all">
          <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" /> BACK TO HOME
@@ -387,10 +639,10 @@ const Form20View = ({ onBack }: { onBack: () => void }) => (
          <h1 className="text-4xl md:text-6xl font-black uppercase tracking-tight mb-4">Form 20 Result <br/><span className="text-emerald-400">in Excel Format</span></h1>
          <p className="text-slate-300 text-lg max-w-xl mb-8">Download Booth-wise result sheets. Perfect for trend analysis and weak-booth identification.</p>
          <button 
-            onClick={() => window.open(`https://wa.me/${CONTACT_WHATSAPP}?text=I want Form 20 Result in Excel.`, '_blank')}
+            onClick={() => onInquire({ service: 'Form 20 Result in Excel' })}
             className="bg-emerald-500 hover:bg-emerald-600 text-white px-8 py-4 rounded-xl font-black uppercase tracking-widest transition-all shadow-lg"
          >
-            Buy on WhatsApp
+            Buy Form 20 Excel
          </button>
       </div>
       <AdPlaceholder text="Form 20 Bottom Ad" />
@@ -559,10 +811,40 @@ const UpdatedList2026View = ({ onBack, onStateClick }: { onBack: () => void, onS
         <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" /> BACK TO HOME
       </button>
 
-      <div className="text-center mb-10">
+      <div className="text-center mb-8">
         <Badge variant="orange" className="mb-4">All India Data 2027</Badge>
         <h1 className="text-4xl md:text-6xl font-black uppercase tracking-tight text-slate-900 mb-2">2027 Updated Voter List</h1>
         <p className="text-slate-500 font-medium max-w-2xl mx-auto">Select a State or Union Territory to view all Assembly Constituencies and download the voter list in Excel format.</p>
+      </div>
+
+      <div className="max-w-4xl mx-auto mb-10 bg-blue-50 border border-blue-200 rounded-2xl p-5 md:p-6 flex flex-col md:flex-row items-center justify-between gap-4 shadow-sm">
+        <div className="flex items-start gap-3 text-left">
+          <div className="w-10 h-10 bg-blue-600 text-white rounded-xl flex items-center justify-center shrink-0 mt-0.5">
+            <UserCheck className="w-5 h-5" />
+          </div>
+          <div>
+            <p className="text-sm font-black text-slate-900 uppercase tracking-tight">Check Your Name in Voter List (Free Official ECI Portal)</p>
+            <p className="text-xs text-slate-600 font-medium mt-0.5">Apna naam, booth ya Voter ID (EPIC) check karne ke liye neeche official Election Commission of India portal par jayein. Neeche diye gaye state cards sirf bulk Excel data ke liye hain.</p>
+          </div>
+        </div>
+        <div className="flex flex-wrap justify-center md:justify-end gap-2 shrink-0">
+          <a
+            href="https://electoralsearch.eci.gov.in/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="bg-blue-600 hover:bg-blue-700 text-white px-5 py-3 rounded-xl text-[10px] font-black uppercase tracking-widest inline-flex items-center gap-2 transition-colors shadow-sm"
+          >
+            Check Your Name <ExternalLink className="w-3.5 h-3.5" />
+          </a>
+          <a
+            href="https://voters.eci.gov.in/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="bg-white hover:bg-slate-50 text-blue-700 border border-blue-200 px-4 py-3 rounded-xl text-[10px] font-black uppercase tracking-widest inline-flex items-center gap-1.5 transition-colors"
+          >
+            e-EPIC / PDF <ExternalLink className="w-3.5 h-3.5" />
+          </a>
+        </div>
       </div>
 
       <div className="relative w-full md:w-1/2 mx-auto mb-12">
@@ -613,6 +895,11 @@ const App = () => {
   const [selectedState, setSelectedState] = useState<StateData | null>(initialRoute.state);
   const [selectedAc, setSelectedAc] = useState<AssemblyConstituency | null>(null);
   const [isPurchaseModalOpen, setIsPurchaseModalOpen] = useState(false);
+  const [inquiryContext, setInquiryContext] = useState<InquiryContext | null>(null);
+
+  const openQualifier = (ctx: InquiryContext) => {
+    setInquiryContext(ctx);
+  };
 
   usePageSEO(view, selectedState);
 
@@ -654,9 +941,9 @@ const App = () => {
       case 'UPDATED_LIST_2026':
         return <UpdatedList2026View onBack={() => navigate('HOME')} onStateClick={handleStateClick} />;
       case 'FORM20':
-        return <Form20View onBack={() => navigate('HOME')} />;
+        return <Form20View onBack={() => navigate('HOME')} onInquire={openQualifier} />;
       case 'DATA_CONVERSION':
-        return <DataConversionView onBack={() => navigate('HOME')} />;
+        return <DataConversionView onBack={() => navigate('HOME')} onInquire={openQualifier} />;
       case 'CHECK_NAME':
         return <CheckNameView onBack={() => navigate('HOME')} onBulkClick={() => navigate('UPDATED_LIST_2026')} />;
       case 'CONTACT':
@@ -664,9 +951,14 @@ const App = () => {
            <div className="max-w-4xl mx-auto px-4 animate-fade-in pb-10">
               <button onClick={() => navigate('HOME')} className="mb-10 text-[9px] font-black uppercase tracking-widest text-slate-500 hover:text-orange-500 flex items-center gap-2"><ArrowLeft className="w-4 h-4" /> BACK</button>
               <div className="bg-white rounded-3xl shadow-xl border border-slate-200 p-10 text-center">
-                 <h2 className="text-3xl font-black mb-6">Contact Us</h2>
-                 <p className="text-slate-500 mb-8">Fastest response on WhatsApp for all data queries.</p>
-                 <button onClick={() => window.open(`https://wa.me/${CONTACT_WHATSAPP}`, '_blank')} className="bg-[#25D366] text-white px-10 py-5 rounded-2xl font-black uppercase text-xl shadow-xl hover:scale-105 transition-all">Chat on WhatsApp</button>
+                 <Badge variant="orange" className="mb-4">Paid Bulk Excel Data Only</Badge>
+                 <h2 className="text-3xl font-black mb-4">Contact Us</h2>
+                 <p className="text-slate-500 mb-6 max-w-lg mx-auto">Only for political campaigns &amp; agencies purchasing booth-wise Voter List in Excel format (₹8,000–₹10,000 per AC).</p>
+                 <div className="bg-amber-50 border border-amber-200 rounded-xl p-4 mb-8 max-w-lg mx-auto text-left">
+                    <p className="text-xs font-bold text-amber-900 mb-1">Naam Check / Add / Correction?</p>
+                    <p className="text-xs text-amber-800">Kripya WhatsApp na karein — yeh kaam <a href="https://voters.eci.gov.in/" target="_blank" rel="noopener noreferrer" className="underline font-bold">voters.eci.gov.in</a> par 100% Free hota hai.</p>
+                 </div>
+                 <button onClick={() => openQualifier({ service: 'Bulk Voter List Excel Inquiry' })} className="bg-[#25D366] text-white px-10 py-5 rounded-2xl font-black uppercase text-base md:text-lg shadow-xl hover:scale-105 transition-all">Verify &amp; Order Bulk Excel</button>
               </div>
            </div>
         );
@@ -678,7 +970,7 @@ const App = () => {
               <div className="relative z-10 px-4">
                 <Badge variant="orange" className="mb-6 scale-110">India's #1 Election Data Provider</Badge>
                 <h1 className="text-5xl md:text-7xl font-black uppercase tracking-tighter mb-6">Win Your <span className="text-transparent bg-clip-text bg-gradient-to-r from-orange-400 to-yellow-300">Election</span></h1>
-                <p className="text-slate-400 text-lg md:text-xl font-medium max-w-2xl mx-auto mb-10">Download voter list in excel format assembly wise (2026-27). 100% accurate booth-wise voter list 2026 PDF download conversion to Excel for all Indian states.</p>
+                <p className="text-slate-400 text-lg md:text-xl font-medium max-w-2xl mx-auto mb-10">Download voter list in excel format assembly wise (2026-27). Paid booth-wise .xlsx data &amp; PDF to Excel conversion for political campaigns.</p>
                 <div className="flex flex-col md:flex-row justify-center gap-4">
                    <button onClick={() => document.getElementById('states-section')?.scrollIntoView({ behavior: 'smooth' })} className="bg-orange-500 hover:bg-orange-600 text-white px-8 py-4 rounded-xl font-black uppercase tracking-widest transition-all flex items-center justify-center gap-2">Download Data <ArrowRight className="w-5 h-5" /></button>
                    <a href={getRoutePath('DATA_CONVERSION')} onClick={makeNavHandler('DATA_CONVERSION')} className="bg-white/10 hover:bg-white/20 text-white px-8 py-4 rounded-xl font-black uppercase tracking-widest transition-all border border-white/10">Convert PDF to Excel</a>
@@ -721,7 +1013,7 @@ const App = () => {
                   <h3 className="font-black text-slate-900 uppercase text-sm">2027 Updated List</h3>
                   <p className="text-[10px] text-slate-500 font-bold mt-1">All India Data</p>
                </a>
-               <div onClick={() => window.open(`https://wa.me/${CONTACT_WHATSAPP}`, '_blank')} className="bg-orange-50 hover:bg-orange-100 p-6 rounded-2xl border border-orange-100 cursor-pointer transition-all group">
+               <div onClick={() => openQualifier({ service: 'Full State Bulk Quote' })} className="bg-orange-50 hover:bg-orange-100 p-6 rounded-2xl border border-orange-100 cursor-pointer transition-all group">
                   <Phone className="w-8 h-8 text-orange-600 mb-3 group-hover:scale-110" />
                   <h3 className="font-black text-slate-900 uppercase text-sm">Bulk Quote</h3>
                   <p className="text-[10px] text-slate-500 font-bold mt-1">Full State Data</p>
@@ -820,9 +1112,20 @@ const App = () => {
          <LegalDisclaimer />
       </footer>
 
-      {view !== 'CHECK_NAME' && <FloatingWhatsApp />}
+      {view !== 'CHECK_NAME' && <FloatingWhatsApp onOpen={() => openQualifier({ service: 'Bulk Voter List Excel Inquiry' })} />}
       <div className="fixed bottom-6 left-6 z-50"><VisitorCounter /></div>
-      <PurchaseModal isOpen={isPurchaseModalOpen} onClose={() => setIsPurchaseModalOpen(false)} ac={selectedAc} stateName={selectedState?.name} />
+      <PurchaseModal
+        isOpen={isPurchaseModalOpen}
+        onClose={() => setIsPurchaseModalOpen(false)}
+        ac={selectedAc}
+        stateName={selectedState?.name}
+        onInquire={openQualifier}
+      />
+      <InquiryQualifierModal
+        isOpen={inquiryContext !== null}
+        onClose={() => setInquiryContext(null)}
+        context={inquiryContext}
+      />
     </div>
   );
 };
