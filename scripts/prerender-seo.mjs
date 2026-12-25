@@ -245,6 +245,61 @@ const pages = [];
   });
 }
 
+// Check Name in Voter List (Official ECI Guide)
+{
+  const r = seoConfig.routes.checkName;
+  const canonicalUrl = `${baseUrl}${r.path}`;
+  pages.push({
+    path: r.path,
+    changefreq: r.changefreq,
+    priority: r.priority,
+    seo: {
+      title: r.title,
+      description: r.description,
+      keywords: r.keywords,
+      canonicalUrl,
+      ogType: 'article',
+      jsonLd: {
+        '@context': 'https://schema.org',
+        '@graph': [
+          {
+            '@type': 'HowTo',
+            name: 'How to Check Your Name in the Voter List Online (Official ECI Portal)',
+            description: r.description,
+            step: [
+              {
+                '@type': 'HowToStep',
+                position: 1,
+                name: 'Open the Official ECI Search Portal',
+                text: 'Visit electoralsearch.eci.gov.in — the official Election Commission of India website for checking voter list records free.',
+              },
+              {
+                '@type': 'HowToStep',
+                position: 2,
+                name: 'Choose Your Search Method',
+                text: 'Search by EPIC Number (Voter ID), Personal Details (name, age, state, district), or Registered Mobile Number.',
+              },
+              {
+                '@type': 'HowToStep',
+                position: 3,
+                name: 'View Booth Details or Download e-EPIC',
+                text: 'Enter the captcha and click Search to see your polling station, part number, serial number, or visit voters.eci.gov.in to download your e-EPIC or official voter list PDF.',
+              },
+            ],
+          },
+          {
+            '@type': 'BreadcrumbList',
+            itemListElement: [
+              { '@type': 'ListItem', position: 1, name: 'Home', item: `${baseUrl}/` },
+              { '@type': 'ListItem', position: 2, name: 'Check Name in Voter List', item: canonicalUrl },
+            ],
+          },
+        ],
+      },
+    },
+  });
+}
+
 // Contact
 {
   const r = seoConfig.routes.contact;

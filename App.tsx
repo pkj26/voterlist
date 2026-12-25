@@ -2,7 +2,8 @@ import React, { useState, useMemo, useEffect } from 'react';
 import { 
   Search, ChevronRight, Phone, Sparkles, ArrowLeft, X, 
   FileSpreadsheet, MessageSquare, Database, CheckCircle2, 
-  Download, Users, ArrowRight, Settings, FileSearch, Layers
+  Download, Users, ArrowRight, Settings, FileSearch, Layers,
+  ExternalLink, UserCheck, ShieldCheck
 } from 'lucide-react';
 import { INDIAN_STATES, CONTACT_WHATSAPP } from './constants';
 import { StateData, ViewState, AssemblyConstituency } from './types';
@@ -102,11 +103,12 @@ const PremiumLogo = () => (
 const FloatingWhatsApp = () => (
   <div className="fixed bottom-6 right-6 z-[999] group flex items-center gap-3">
     <div className="bg-white border border-slate-200 text-slate-800 px-3 py-2 rounded-lg text-[10px] font-black uppercase tracking-widest opacity-0 group-hover:opacity-100 transition-opacity shadow-xl">
-      Chat with Admin
+      Bulk Excel Data Only
     </div>
     <button 
-      onClick={() => window.open(`https://wa.me/${CONTACT_WHATSAPP}?text=Hi, I want to inquire about Voter List Excel or Services.`, '_blank')}
+      onClick={() => window.open(`https://wa.me/${CONTACT_WHATSAPP}?text=Hi, I want to inquire about Bulk Voter List Excel Data (Assembly Wise).`, '_blank')}
       className="w-14 h-14 bg-[#25D366] text-white rounded-full flex items-center justify-center shadow-[0_4px_15px_rgba(37,211,102,0.4)] hover:scale-110 transition-transform active:scale-95 animate-pulse"
+      aria-label="WhatsApp for Bulk Voter List Excel Data Only"
     >
       <MessageSquare className="w-7 h-7" />
     </button>
@@ -395,6 +397,156 @@ const Form20View = ({ onBack }: { onBack: () => void }) => (
    </div>
 );
 
+const CheckNameView = ({ onBack, onBulkClick }: { onBack: () => void, onBulkClick: () => void }) => (
+  <div className="max-w-6xl mx-auto px-4 animate-fade-in pb-12">
+    <button onClick={onBack} className="flex items-center gap-2 text-slate-500 hover:text-blue-600 text-[9px] font-black uppercase tracking-widest mb-8 group transition-all">
+      <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" /> BACK TO HOME
+    </button>
+
+    <div className="bg-gradient-to-br from-blue-900 to-slate-900 rounded-3xl p-8 md:p-12 mb-8 text-white shadow-2xl relative overflow-hidden">
+      <div className="absolute top-0 right-0 w-80 h-80 bg-blue-500 rounded-full blur-[100px] opacity-20"></div>
+      <div className="relative z-10">
+        <Badge variant="blue" className="mb-6">Free Official ECI Links • Independent Guide</Badge>
+        <h1 className="text-4xl md:text-6xl font-black uppercase tracking-tight mb-4">Check Your Name <br /><span className="text-blue-400">in Voter List Online</span></h1>
+        <p className="text-slate-300 text-base md:text-lg max-w-2xl font-medium leading-relaxed mb-8">
+          Voter list mein apna naam, polling booth, aur EPIC details free mein check karne ke liye niche diye gaye official Election Commission of India (ECI) portal links ka use karein.
+        </p>
+        <div className="flex flex-wrap gap-4">
+          <a
+            href="https://electoralsearch.eci.gov.in/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="bg-orange-500 hover:bg-orange-600 text-white px-7 py-4 rounded-xl font-black uppercase tracking-widest text-xs transition-all inline-flex items-center gap-2 shadow-lg"
+          >
+            Search Name on ECI Portal <ExternalLink className="w-4 h-4" />
+          </a>
+          <a
+            href="https://voters.eci.gov.in/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="bg-white/10 hover:bg-white/20 text-white px-7 py-4 rounded-xl font-black uppercase tracking-widest text-xs transition-all border border-white/20 inline-flex items-center gap-2"
+          >
+            Download e-EPIC / Voter PDF <ExternalLink className="w-4 h-4" />
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <AdPlaceholder text="Voter Search Guide Top Ad" />
+
+    <div className="grid md:grid-cols-3 gap-6 mb-10">
+      <a
+        href="https://electoralsearch.eci.gov.in/"
+        target="_blank"
+        rel="noopener noreferrer"
+        className="block bg-white p-6 rounded-2xl border border-slate-200 hover:border-blue-400 hover:shadow-lg transition-all group"
+      >
+        <div className="w-11 h-11 bg-blue-50 text-blue-600 rounded-xl flex items-center justify-center mb-4">
+          <Search className="w-5 h-5" />
+        </div>
+        <h2 className="font-black text-slate-900 uppercase text-sm mb-2 flex items-center justify-between gap-2">
+          Search Name by Details / EPIC
+          <ExternalLink className="w-4 h-4 text-slate-400 group-hover:text-blue-600 shrink-0" />
+        </h2>
+        <p className="text-xs text-slate-500 leading-relaxed mb-3">Apna naam, pita/pati ka naam, age, state ya Voter ID (EPIC) number daal kar seedha official electoral roll mein record check karein.</p>
+        <span className="text-[10px] font-black uppercase tracking-widest text-blue-600">electoralsearch.eci.gov.in</span>
+      </a>
+
+      <a
+        href="https://voters.eci.gov.in/"
+        target="_blank"
+        rel="noopener noreferrer"
+        className="block bg-white p-6 rounded-2xl border border-slate-200 hover:border-emerald-400 hover:shadow-lg transition-all group"
+      >
+        <div className="w-11 h-11 bg-emerald-50 text-emerald-600 rounded-xl flex items-center justify-center mb-4">
+          <Download className="w-5 h-5" />
+        </div>
+        <h2 className="font-black text-slate-900 uppercase text-sm mb-2 flex items-center justify-between gap-2">
+          Download Official PDF & e-EPIC
+          <ExternalLink className="w-4 h-4 text-slate-400 group-hover:text-emerald-600 shrink-0" />
+        </h2>
+        <p className="text-xs text-slate-500 leading-relaxed mb-3">Digital Voter ID Card (e-EPIC) aur official Election Commission PDF electoral roll bilkul free download karein.</p>
+        <span className="text-[10px] font-black uppercase tracking-widest text-emerald-600">voters.eci.gov.in</span>
+      </a>
+
+      <a
+        href="https://voters.eci.gov.in/"
+        target="_blank"
+        rel="noopener noreferrer"
+        className="block bg-white p-6 rounded-2xl border border-slate-200 hover:border-orange-400 hover:shadow-lg transition-all group"
+      >
+        <div className="w-11 h-11 bg-orange-50 text-orange-600 rounded-xl flex items-center justify-center mb-4">
+          <UserCheck className="w-5 h-5" />
+        </div>
+        <h2 className="font-black text-slate-900 uppercase text-sm mb-2 flex items-center justify-between gap-2">
+          New Voter / Name Correction
+          <ExternalLink className="w-4 h-4 text-slate-400 group-hover:text-orange-600 shrink-0" />
+        </h2>
+        <p className="text-xs text-slate-500 leading-relaxed mb-3">Naye voter registration (Form 6), naam deletion (Form 7), ya address/name correction (Form 8) ke liye apply karein.</p>
+        <span className="text-[10px] font-black uppercase tracking-widest text-orange-600">voters.eci.gov.in</span>
+      </a>
+    </div>
+
+    <div className="grid md:grid-cols-3 gap-8 mb-10">
+      <div className="md:col-span-2 bg-white p-8 rounded-2xl border border-slate-200 shadow-sm">
+        <h2 className="text-xl font-black uppercase text-slate-900 mb-6 flex items-center gap-2">
+          <ShieldCheck className="w-6 h-6 text-blue-600" /> Voter List Mein Apna Naam Kaise Check Karein?
+        </h2>
+        <div className="space-y-6">
+          <div className="flex gap-4">
+            <div className="flex-shrink-0 w-9 h-9 bg-blue-100 rounded-full flex items-center justify-center font-black text-blue-700 text-sm">1</div>
+            <div>
+              <h3 className="font-bold text-slate-900 text-sm mb-1">Official ECI Portal Kholein</h3>
+              <p className="text-xs text-slate-500 leading-relaxed">Upar diye gaye button par click karke Election Commission of India ki official site <b>electoralsearch.eci.gov.in</b> open karein.</p>
+            </div>
+          </div>
+          <div className="flex gap-4">
+            <div className="flex-shrink-0 w-9 h-9 bg-blue-100 rounded-full flex items-center justify-center font-black text-blue-700 text-sm">2</div>
+            <div>
+              <h3 className="font-bold text-slate-900 text-sm mb-1">Search Option Chunein</h3>
+              <p className="text-xs text-slate-500 leading-relaxed"><b>Search by EPIC</b> (Voter ID number), <b>Search by Details</b> (Naam, Pita ka Naam, Age, District), ya <b>Search by Mobile</b> mein se koi ek chunein.</p>
+            </div>
+          </div>
+          <div className="flex gap-4">
+            <div className="flex-shrink-0 w-9 h-9 bg-blue-100 rounded-full flex items-center justify-center font-black text-blue-700 text-sm">3</div>
+            <div>
+              <h3 className="font-bold text-slate-900 text-sm mb-1">Captcha Daalkar Result Dekhein</h3>
+              <p className="text-xs text-slate-500 leading-relaxed">Captcha code enter karke <b>Search</b> dabaein. Aapko apna Serial Number, Part Number, Assembly Constituency, aur Polling Booth ka naam screen par dikh jayega.</p>
+            </div>
+          </div>
+        </div>
+
+        <div className="mt-8 bg-amber-50 border border-amber-200 rounded-xl p-4">
+          <p className="text-xs font-bold text-amber-900 mb-1">Important Notice (Individual Voters):</p>
+          <p className="text-xs text-amber-800 leading-relaxed">
+            Personal voter list check, Voter ID correction, ya e-EPIC download ke liye humara WhatsApp number nahi hai. Kripya upar diye gaye <b>official ECI portal (100% Free)</b> ka hi istemal karein. Humari service sirf political campaigns aur bulk Excel data conversion ke liye hai.
+          </p>
+        </div>
+      </div>
+
+      <aside className="space-y-6">
+        <div className="bg-slate-900 text-white p-6 rounded-2xl shadow-xl">
+          <Badge variant="orange" className="mb-3">Campaign Teams Only</Badge>
+          <h3 className="font-black uppercase tracking-tight text-lg mb-2">Need Bulk Excel Data?</h3>
+          <p className="text-slate-300 text-xs leading-relaxed mb-5">
+            Agar aapko kisi poore Vidhan Sabha (AC) ka booth-wise voter list <b>Excel (.xlsx)</b> format mein chahiye, to state-wise data yahan dekhein.
+          </p>
+          <button
+            onClick={onBulkClick}
+            className="w-full bg-orange-500 hover:bg-orange-600 text-white py-3.5 rounded-xl font-black uppercase tracking-widest text-xs transition-colors flex items-center justify-center gap-2"
+          >
+            Browse State Excel Data <ArrowRight className="w-4 h-4" />
+          </button>
+        </div>
+
+        <AdPlaceholder text="Check Name Sidebar Ad" />
+      </aside>
+    </div>
+
+    <AdPlaceholder text="Voter Search Guide Bottom Ad" />
+  </div>
+);
+
 const UpdatedList2026View = ({ onBack, onStateClick }: { onBack: () => void, onStateClick: (state: StateData) => void }) => {
   const [searchTerm, setSearchTerm] = useState("");
   const filteredStates = useMemo(() => {
@@ -505,6 +657,8 @@ const App = () => {
         return <Form20View onBack={() => navigate('HOME')} />;
       case 'DATA_CONVERSION':
         return <DataConversionView onBack={() => navigate('HOME')} />;
+      case 'CHECK_NAME':
+        return <CheckNameView onBack={() => navigate('HOME')} onBulkClick={() => navigate('UPDATED_LIST_2026')} />;
       case 'CONTACT':
         return (
            <div className="max-w-4xl mx-auto px-4 animate-fade-in pb-10">
@@ -531,6 +685,25 @@ const App = () => {
                 </div>
               </div>
             </div>
+
+            <a
+              href={getRoutePath('CHECK_NAME')}
+              onClick={makeNavHandler('CHECK_NAME')}
+              className="mb-10 bg-blue-50 hover:bg-blue-100/80 border border-blue-200 rounded-2xl p-4 md:p-5 flex flex-col sm:flex-row items-center justify-between gap-4 transition-all group shadow-sm"
+            >
+              <div className="flex items-center gap-3 text-center sm:text-left">
+                <div className="w-10 h-10 bg-blue-600 text-white rounded-xl flex items-center justify-center shrink-0">
+                  <UserCheck className="w-5 h-5" />
+                </div>
+                <div>
+                  <p className="text-sm font-black text-slate-900 uppercase tracking-tight">Apna Naam Voter List Mein Check Karna Hai? (Free)</p>
+                  <p className="text-xs text-slate-600 font-medium">Official Election Commission of India (ECI) portal se turant apna naam, booth aur e-EPIC check karein.</p>
+                </div>
+              </div>
+              <span className="bg-blue-600 group-hover:bg-blue-700 text-white px-5 py-2.5 rounded-xl text-[10px] font-black uppercase tracking-widest inline-flex items-center gap-2 shrink-0 transition-colors">
+                Check Name Online <ExternalLink className="w-3.5 h-3.5" />
+              </span>
+            </a>
 
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-20">
                <a href={getRoutePath('FORM20')} onClick={makeNavHandler('FORM20')} className="block bg-emerald-50 hover:bg-emerald-100 p-6 rounded-2xl border border-emerald-100 cursor-pointer transition-all group">
@@ -608,8 +781,9 @@ const App = () => {
       <nav className="sticky top-0 z-50 bg-white/80 backdrop-blur-md border-b border-slate-100">
         <div className="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between">
           <a href="/" onClick={makeNavHandler('HOME')}><PremiumLogo /></a>
-          <div className="hidden md:flex items-center gap-8">
+          <div className="hidden md:flex items-center gap-7">
              <a href="/" onClick={makeNavHandler('HOME')} className={`text-xs font-bold uppercase tracking-widest ${view === 'HOME' ? 'text-orange-500' : 'text-slate-600'}`}>Home</a>
+             <a href={getRoutePath('CHECK_NAME')} onClick={makeNavHandler('CHECK_NAME')} className={`text-xs font-bold uppercase tracking-widest ${view === 'CHECK_NAME' ? 'text-blue-600' : 'text-slate-600'}`}>Check Name</a>
              <a href={getRoutePath('UPDATED_LIST_2026')} onClick={makeNavHandler('UPDATED_LIST_2026')} className={`text-xs font-bold uppercase tracking-widest ${view === 'UPDATED_LIST_2026' ? 'text-orange-500' : 'text-slate-600'}`}>2027 List</a>
              <a href={getRoutePath('FORM20')} onClick={makeNavHandler('FORM20')} className={`text-xs font-bold uppercase tracking-widest ${view === 'FORM20' ? 'text-orange-500' : 'text-slate-600'}`}>Form 20</a>
              <a href={getRoutePath('DATA_CONVERSION')} onClick={makeNavHandler('DATA_CONVERSION')} className={`text-xs font-bold uppercase tracking-widest ${view === 'DATA_CONVERSION' ? 'text-orange-500' : 'text-slate-600'}`}>Convert PDF</a>
@@ -629,6 +803,7 @@ const App = () => {
             <div>
                <h4 className="font-bold text-slate-900 uppercase text-xs tracking-widest mb-4">Services</h4>
                <ul className="space-y-2 text-xs text-slate-500 font-medium">
+                  <li><a href={getRoutePath('CHECK_NAME')} onClick={makeNavHandler('CHECK_NAME')} className="cursor-pointer hover:text-orange-500">Check Name in Voter List (ECI)</a></li>
                   <li><a href={getRoutePath('DATA_CONVERSION')} onClick={makeNavHandler('DATA_CONVERSION')} className="cursor-pointer hover:text-orange-500 underline underline-offset-4 decoration-slate-200">PDF to Excel Conversion Guide</a></li>
                   <li><a href={getRoutePath('FORM20')} onClick={makeNavHandler('FORM20')} className="cursor-pointer hover:text-orange-500">Booth Wise Results</a></li>
                   <li><a href={getRoutePath('CONTACT')} onClick={makeNavHandler('CONTACT')} className="cursor-pointer hover:text-orange-500">Bulk Data Supply</a></li>
@@ -645,7 +820,7 @@ const App = () => {
          <LegalDisclaimer />
       </footer>
 
-      <FloatingWhatsApp />
+      {view !== 'CHECK_NAME' && <FloatingWhatsApp />}
       <div className="fixed bottom-6 left-6 z-50"><VisitorCounter /></div>
       <PurchaseModal isOpen={isPurchaseModalOpen} onClose={() => setIsPurchaseModalOpen(false)} ac={selectedAc} stateName={selectedState?.name} />
     </div>

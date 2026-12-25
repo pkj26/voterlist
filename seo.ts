@@ -37,6 +37,8 @@ export function getRoutePath(view: ViewState, state: StateData | null = null): s
       return seoData.routes.form20.path;
     case 'DATA_CONVERSION':
       return seoData.routes.dataConversion.path;
+    case 'CHECK_NAME':
+      return seoData.routes.checkName.path;
     case 'CONTACT':
       return seoData.routes.contact.path;
     case 'HOME':
@@ -52,6 +54,7 @@ export function parseRoutePath(pathname: string): { view: ViewState; state: Stat
   if (normalized === seoData.routes.updatedList2026.path) return { view: 'UPDATED_LIST_2026', state: null };
   if (normalized === seoData.routes.form20.path) return { view: 'FORM20', state: null };
   if (normalized === seoData.routes.dataConversion.path) return { view: 'DATA_CONVERSION', state: null };
+  if (normalized === seoData.routes.checkName.path) return { view: 'CHECK_NAME', state: null };
   if (normalized === seoData.routes.contact.path) return { view: 'CONTACT', state: null };
 
   const slug = normalized.replace(/^\//, '');
@@ -219,6 +222,55 @@ export function getPageSEO(view: ViewState, state: StateData | null): PageSEO {
             itemListElement: [
               { '@type': 'ListItem', position: 1, name: 'Home', item: `${baseUrl}/` },
               { '@type': 'ListItem', position: 2, name: '2027 Updated Voter List', item: canonicalUrl },
+            ],
+          },
+        ],
+      },
+    };
+  }
+
+  if (view === 'CHECK_NAME') {
+    const route = seoData.routes.checkName;
+    return {
+      path,
+      title: route.title,
+      description: route.description,
+      keywords: route.keywords,
+      canonicalUrl,
+      ogType: 'article',
+      jsonLd: {
+        '@context': 'https://schema.org',
+        '@graph': [
+          {
+            '@type': 'HowTo',
+            name: 'How to Check Your Name in the Voter List Online (Official ECI Portal)',
+            description: route.description,
+            step: [
+              {
+                '@type': 'HowToStep',
+                position: 1,
+                name: 'Open the Official ECI Search Portal',
+                text: 'Visit electoralsearch.eci.gov.in — the official Election Commission of India website for checking voter list records free.',
+              },
+              {
+                '@type': 'HowToStep',
+                position: 2,
+                name: 'Choose Your Search Method',
+                text: 'Search by EPIC Number (Voter ID), Personal Details (name, age, state, district), or Registered Mobile Number.',
+              },
+              {
+                '@type': 'HowToStep',
+                position: 3,
+                name: 'View Booth Details or Download e-EPIC',
+                text: 'Enter the captcha and click Search to see your polling station, part number, serial number, or visit voters.eci.gov.in to download your e-EPIC or official voter list PDF.',
+              },
+            ],
+          },
+          {
+            '@type': 'BreadcrumbList',
+            itemListElement: [
+              { '@type': 'ListItem', position: 1, name: 'Home', item: `${baseUrl}/` },
+              { '@type': 'ListItem', position: 2, name: 'Check Name in Voter List', item: canonicalUrl },
             ],
           },
         ],
