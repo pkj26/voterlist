@@ -121,7 +121,6 @@ const InquiryQualifierModal = ({
   const [buyerState, setBuyerState] = useState('');
   const [buyerAc, setBuyerAc] = useState('');
   const [buyerRole, setBuyerRole] = useState('Election Candidate');
-  const [confirmedPaid, setConfirmedPaid] = useState(false);
 
   useEffect(() => {
     if (isOpen) {
@@ -130,7 +129,6 @@ const InquiryQualifierModal = ({
       setBuyerState(context?.stateName || '');
       setBuyerAc(context?.acName || '');
       setBuyerRole('Election Candidate');
-      setConfirmedPaid(false);
     }
   }, [isOpen, context]);
 
@@ -139,8 +137,7 @@ const InquiryQualifierModal = ({
   const canSubmit =
     buyerName.trim().length >= 2 &&
     buyerState.trim().length > 0 &&
-    buyerAc.trim().length >= 2 &&
-    confirmedPaid;
+    buyerAc.trim().length >= 2;
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -152,7 +149,7 @@ const InquiryQualifierModal = ({
       `Role: ${buyerRole}`,
       `State: ${buyerState}`,
       `AC / Vidhan Sabha: ${buyerAc.trim()}`,
-      context?.price ? `Listed AC Price: ₹${context.price}` : 'Budget Confirmed: ₹8,000–₹10,000 per AC',
+      ...(context?.price ? [`Listed AC Price: ₹${context.price}`] : []),
     ];
     const url = `https://wa.me/${CONTACT_WHATSAPP}?text=${encodeURIComponent(lines.join('\n'))}`;
     window.open(url, '_blank', 'noopener,noreferrer');
@@ -309,18 +306,6 @@ const InquiryQualifierModal = ({
                   className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm font-medium focus:border-orange-500 focus:ring-2 focus:ring-orange-100 outline-none"
                 />
               </div>
-
-              <label className="flex items-start gap-2.5 p-3 rounded-xl bg-slate-50 border border-slate-200 cursor-pointer">
-                <input
-                  type="checkbox"
-                  checked={confirmedPaid}
-                  onChange={(e) => setConfirmedPaid(e.target.checked)}
-                  className="mt-0.5 accent-orange-500 w-4 h-4 shrink-0"
-                />
-                <span className="text-[11px] text-slate-700 font-medium leading-snug">
-                  Main confirm karta/karti hoon ki mujhe <b>Paid Bulk Excel Data</b> (₹8,000–₹10,000 per AC) chahiye. Mujhe voter list mein naam add, check ya correction nahi karwana.
-                </span>
-              </label>
 
               <button
                 type="submit"
