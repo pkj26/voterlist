@@ -163,7 +163,7 @@ const InquiryQualifierModal = ({
           <div>
             <Badge variant="orange" className="mb-2">Quick Verification</Badge>
             <h3 className="text-lg font-black uppercase tracking-tight">
-              {step === 'INTENT' && 'Aapko Kya Chahiye?'}
+              {step === 'INTENT' && 'What Do You Need?'}
               {step === 'PERSONAL' && 'Official ECI Free Portal'}
               {step === 'BUYER' && 'Bulk Excel Order Details'}
             </h3>
@@ -177,7 +177,7 @@ const InquiryQualifierModal = ({
           {step === 'INTENT' && (
             <div className="space-y-3">
               <p className="text-xs text-slate-500 font-medium mb-4">
-                Sahi service par jaane ke liye apna option chunein:
+                Select an option to continue to the right service:
               </p>
 
               <button
@@ -198,11 +198,11 @@ const InquiryQualifierModal = ({
                 className="w-full text-left p-4 rounded-xl border-2 border-blue-100 bg-blue-50/70 hover:border-blue-400 transition-all group"
               >
                 <div className="flex items-center justify-between gap-2 mb-1">
-                  <span className="font-black text-slate-900 text-sm uppercase">Naam Check / Add / Correction</span>
+                  <span className="font-black text-slate-900 text-sm uppercase">Name Check / Add / Correction</span>
                   <ExternalLink className="w-4 h-4 text-blue-600 shrink-0" />
                 </div>
                 <p className="text-[11px] text-slate-600 font-medium">
-                  Apna naam voter list mein add, check, ya Voter ID card download karna hai (100% Free ECI Portal)
+                  Check or add your name in the voter list, or download your Voter ID card (100% Free ECI Portal)
                 </p>
               </button>
             </div>
@@ -213,7 +213,7 @@ const InquiryQualifierModal = ({
               <div className="bg-amber-50 border border-amber-200 rounded-xl p-4">
                 <p className="text-xs font-black text-amber-900 mb-1">WhatsApp Support Is Not Available For This</p>
                 <p className="text-xs text-amber-800 leading-relaxed">
-                  Hum voter list mein kisi ka naam <b>add, check, ya correct nahi karte</b>. Ye sab kaam Bharat Sarkar ke official Election Commission portal par <b>100% Free</b> hota hai.
+                  We do <b>not add, check, or correct</b> individual names in the voter list. All personal voter services are <b>100% Free</b> on the official Election Commission of India portal.
                 </p>
               </div>
 
